@@ -1,0 +1,89 @@
+
+void __thiscall DatabaseConnector_Configure(void *this,undefined4 *param_1)
+
+{
+  undefined4 **ppuVar1;
+  undefined4 *puVar2;
+  MySQL_Driver *pMVar3;
+  uint in_stack_00000014;
+  uint in_stack_00000018;
+  undefined4 *in_stack_0000001c;
+  uint in_stack_0000002c;
+  uint in_stack_00000030;
+  undefined4 *in_stack_00000034;
+  uint in_stack_00000044;
+  uint in_stack_00000048;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  puStack_c = &LAB_0044e4e8;
+  local_10 = ExceptionList;
+  ExceptionList = &local_10;
+  local_8 = 2;
+  if ((undefined4 **)((int)this + 0x30) != &param_1) {
+    ppuVar1 = &param_1;
+    if (0xf < in_stack_00000018) {
+      ppuVar1 = (undefined4 **)param_1;
+    }
+    FUN_00402cd0((undefined4 **)((int)this + 0x30),ppuVar1,in_stack_00000014);
+  }
+  if ((undefined4 **)this != &stack0x0000001c) {
+    puVar2 = &stack0x0000001c;
+    if (0xf < in_stack_00000030) {
+      puVar2 = in_stack_0000001c;
+    }
+    FUN_00402cd0(this,puVar2,in_stack_0000002c);
+  }
+  if ((undefined4 **)((int)this + 0x18) != &stack0x00000034) {
+    puVar2 = &stack0x00000034;
+    if (0xf < in_stack_00000048) {
+      puVar2 = in_stack_00000034;
+    }
+    FUN_00402cd0((undefined4 *)((int)this + 0x18),puVar2,in_stack_00000044);
+  }
+  pMVar3 = sql::mysql::get_driver_instance();
+  *(MySQL_Driver **)((int)this + 0x48) = pMVar3;
+  if (0xf < in_stack_00000018) {
+    puVar2 = param_1;
+    if (0xfff < in_stack_00000018 + 1) {
+      puVar2 = (undefined4 *)param_1[-1];
+      if (0x1f < (uint)((int)param_1 + (-4 - (int)puVar2))) {
+                    /* WARNING: Subroutine does not return */
+        _invalid_parameter_noinfo_noreturn();
+      }
+    }
+    FUN_00449eed(puVar2);
+  }
+  in_stack_00000014 = 0;
+  in_stack_00000018 = 0xf;
+  param_1 = (undefined4 *)((uint)param_1 & 0xffffff00);
+  if (0xf < in_stack_00000030) {
+    puVar2 = in_stack_0000001c;
+    if (0xfff < in_stack_00000030 + 1) {
+      puVar2 = (undefined4 *)in_stack_0000001c[-1];
+      if (0x1f < (uint)((int)in_stack_0000001c + (-4 - (int)puVar2))) {
+                    /* WARNING: Subroutine does not return */
+        _invalid_parameter_noinfo_noreturn();
+      }
+    }
+    FUN_00449eed(puVar2);
+  }
+  in_stack_0000002c = 0;
+  in_stack_00000030 = 0xf;
+  in_stack_0000001c = (undefined4 *)((uint)in_stack_0000001c & 0xffffff00);
+  if (0xf < in_stack_00000048) {
+    puVar2 = in_stack_00000034;
+    if (0xfff < in_stack_00000048 + 1) {
+      puVar2 = (undefined4 *)in_stack_00000034[-1];
+      if (0x1f < (uint)((int)in_stack_00000034 + (-4 - (int)puVar2))) {
+                    /* WARNING: Subroutine does not return */
+        _invalid_parameter_noinfo_noreturn();
+      }
+    }
+    FUN_00449eed(puVar2);
+  }
+  ExceptionList = local_10;
+  return;
+}
+

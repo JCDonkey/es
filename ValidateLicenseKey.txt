@@ -1,0 +1,198 @@
+
+void ValidateLicenseKey(LPCWSTR param_1)
+
+{
+  char cVar1;
+  char *pcVar2;
+  undefined4 *puVar3;
+  char ****ppppcVar4;
+  int iVar5;
+  char *pcVar6;
+  char ****ppppcVar7;
+  int *extraout_ECX;
+  undefined4 extraout_ECX_00;
+  void *pvVar8;
+  uint uVar9;
+  undefined8 uVar10;
+  longlong lVar11;
+  undefined4 uVar12;
+  int *piVar13;
+  CStringT<> local_130 [4];
+  uint local_12c;
+  uint local_128;
+  CStringT<> *local_124;
+  int local_120;
+  undefined8 local_118;
+  wchar_t *local_110;
+  wchar_t *local_10c;
+  wchar_t *local_108;
+  wchar_t *local_104;
+  int local_100;
+  undefined1 local_f9;
+  undefined1 *local_f8;
+  undefined1 local_f4 [136];
+  void *local_6c [5];
+  uint local_58;
+  void *local_54 [4];
+  undefined4 local_44;
+  uint local_40;
+  char ***local_3c;
+  char **ppcStack_38;
+  char **ppcStack_34;
+  char **ppcStack_30;
+  undefined8 local_2c;
+  uint local_24;
+  undefined1 *puStack_20;
+  void *local_1c;
+  undefined1 *puStack_18;
+  undefined4 local_14;
+  
+  puStack_20 = &stack0xfffffffc;
+  puStack_18 = &LAB_0044bb12;
+  local_1c = ExceptionList;
+  local_24 = (uint)QWORD_0046c2d0 ^ (uint)&stack0xfffffff0;
+  ExceptionList = &local_1c;
+  local_14 = 0;
+  ATL::CStringT<>::CStringT<>(local_130);
+  local_2c = 0xf00000000;
+  local_3c = (char ***)((uint)local_3c & 0xffffff00);
+  local_14._0_1_ = 3;
+  puVar3 = FUN_00404980(&local_f8,param_1);
+  local_14._0_1_ = 4;
+  pcVar2 = (char *)*puVar3;
+  local_44 = 0;
+  local_40 = 0xf;
+  local_54[0] = (void *)((uint)local_54[0] & 0xffffff00);
+  pcVar6 = pcVar2;
+  do {
+    cVar1 = *pcVar6;
+    pcVar6 = pcVar6 + 1;
+  } while (cVar1 != '\0');
+  FUN_00402cd0(local_54,pcVar2,(int)pcVar6 - (int)(pcVar2 + 1));
+  local_14 = CONCAT31(local_14._1_3_,6);
+  if (local_f8 != local_f4) {
+    free(local_f8);
+  }
+  ppppcVar4 = (char ****)DecryptLicenseString_AES_CBC((uint *)local_6c,local_54);
+  if (&local_3c != ppppcVar4) {
+    if (0xf < local_2c._4_4_) {
+      ppppcVar7 = (char ****)local_3c;
+      if (0xfff < local_2c._4_4_ + 1) {
+        ppppcVar7 = (char ****)local_3c[-1];
+        if ((char *)0x1f < (char *)((int)local_3c + (-4 - (int)ppppcVar7))) {
+                    /* WARNING: Subroutine does not return */
+          _invalid_parameter_noinfo_noreturn();
+        }
+      }
+      FUN_00449eed(ppppcVar7);
+    }
+    local_3c = *ppppcVar4;
+    ppcStack_38 = (char **)ppppcVar4[1];
+    ppcStack_34 = (char **)ppppcVar4[2];
+    ppcStack_30 = (char **)ppppcVar4[3];
+    local_2c = *(undefined8 *)(ppppcVar4 + 4);
+    ppppcVar4[4] = (char ***)0x0;
+    ppppcVar4[5] = (char ***)0xf;
+    *(undefined1 *)ppppcVar4 = 0;
+  }
+  if (0xf < local_58) {
+    pvVar8 = local_6c[0];
+    if (0xfff < local_58 + 1) {
+      pvVar8 = *(void **)((int)local_6c[0] + -4);
+      if (0x1f < (uint)((int)local_6c[0] + (-4 - (int)pvVar8))) {
+                    /* WARNING: Subroutine does not return */
+        _invalid_parameter_noinfo_noreturn();
+      }
+    }
+    FUN_00449eed(pvVar8);
+  }
+  ppppcVar4 = &local_3c;
+  if (0xf < local_2c._4_4_) {
+    ppppcVar4 = (char ****)local_3c;
+  }
+  ATL::CStringT<>::CStringT<>((CStringT<> *)&local_100,(char *)ppppcVar4);
+  local_14._0_1_ = 7;
+  if (*(int *)(local_100 + -0xc) == 0) {
+    local_f9 = 0;
+    goto LAB_004041dd;
+  }
+  local_118 = CONCAT44(local_118._4_4_,&stack0xfffffec0);
+  piVar13 = extraout_ECX;
+  ATL::CStringT<>::CStringT<>((CStringT<> *)&stack0xfffffec0,L"|");
+  local_14._0_1_ = 8;
+  uVar12 = extraout_ECX_00;
+  ATL::CStringT<>::CStringT<>((CStringT<> *)&stack0xfffffebc,(CStringT<> *)&local_100);
+  local_14._0_1_ = 7;
+  SplitString(&local_124,uVar12,piVar13);
+  local_14._0_1_ = 9;
+  if (local_120 - (int)local_124 >> 2 == 4) {
+    ATL::CStringT<>::CStringT<>((CStringT<> *)&local_110,local_124);
+    local_14._0_1_ = 10;
+    ATL::CStringT<>::CStringT<>((CStringT<> *)&local_10c,local_124 + 4);
+    local_14._0_1_ = 0xb;
+    ATL::CStringT<>::CStringT<>((CStringT<> *)&local_108,local_124 + 8);
+    local_14._0_1_ = 0xc;
+    ATL::CStringT<>::CStringT<>((CStringT<> *)&local_104,local_124 + 0xc);
+    local_14._0_1_ = 0xd;
+    iVar5 = ATL::CStringT<>::Compare((CStringT<> *)&stack0x00000008,local_10c);
+    if (iVar5 == 0) {
+      uVar10 = GetCurrentTime_AsUnixTimestamp();
+      uVar9 = (uint)((ulonglong)uVar10 >> 0x20);
+      local_12c = (uint)uVar10;
+      local_118 = _wtoi64(local_110);
+      lVar11 = _wtoi64(local_104);
+      local_128 = (uint)((ulonglong)lVar11 >> 0x20);
+      _wtoi(local_108);
+      if ((local_128 < uVar9) || ((local_128 <= uVar9 && ((uint)lVar11 < local_12c))))
+      goto LAB_0040419b;
+      if ((local_128 < local_118._4_4_) ||
+         ((local_128 <= local_118._4_4_ && ((uint)lVar11 < (uint)local_118)))) goto LAB_0040419b;
+      local_f9 = 1;
+    }
+    else {
+LAB_0040419b:
+      local_f9 = 0;
+    }
+    ATL::CStringT<>::~CStringT<>((CStringT<> *)&local_104);
+    ATL::CStringT<>::~CStringT<>((CStringT<> *)&local_108);
+    ATL::CStringT<>::~CStringT<>((CStringT<> *)&local_10c);
+    ATL::CStringT<>::~CStringT<>((CStringT<> *)&local_110);
+  }
+  else {
+    local_f9 = 0;
+  }
+  FUN_00404a60((int *)&local_124);
+LAB_004041dd:
+  ATL::CStringT<>::~CStringT<>((CStringT<> *)&local_100);
+  if (0xf < local_40) {
+    pvVar8 = local_54[0];
+    if (0xfff < local_40 + 1) {
+      pvVar8 = *(void **)((int)local_54[0] + -4);
+      if (0x1f < (uint)((int)local_54[0] + (-4 - (int)pvVar8))) {
+                    /* WARNING: Subroutine does not return */
+        _invalid_parameter_noinfo_noreturn();
+      }
+    }
+    FUN_00449eed(pvVar8);
+  }
+  if (0xf < local_2c._4_4_) {
+    ppppcVar4 = (char ****)local_3c;
+    if (0xfff < local_2c._4_4_ + 1) {
+      ppppcVar4 = (char ****)local_3c[-1];
+      if ((char *)0x1f < (char *)((int)local_3c + (-4 - (int)ppppcVar4))) {
+                    /* WARNING: Subroutine does not return */
+        _invalid_parameter_noinfo_noreturn();
+      }
+    }
+    FUN_00449eed(ppppcVar4);
+  }
+  local_2c = 0xf00000000;
+  local_3c = (char ***)((uint)local_3c & 0xffffff00);
+  ATL::CStringT<>::~CStringT<>(local_130);
+  ATL::CStringT<>::~CStringT<>((CStringT<> *)&param_1);
+  ATL::CStringT<>::~CStringT<>((CStringT<> *)&stack0x00000008);
+  ExceptionList = local_1c;
+  __security_check_cookie(local_24 ^ (uint)&stack0xfffffff0);
+  return;
+}
+

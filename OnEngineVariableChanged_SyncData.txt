@@ -1,0 +1,254 @@
+
+void __thiscall OnEngineVariableChanged_SyncData(void *this,int param_1)
+
+{
+  int iVar1;
+  code *pcVar2;
+  
+  if (param_1 == 0xb4) {
+    if (*(int *)((int)this + 0x728) != 0) {
+      return;
+    }
+    if (0xb4 < *(int *)((int)this + 0x78c)) {
+      CTKNV::PutF1(*(CTKNV **)((int)this + 0x724),0xe4,
+                   *(float *)(*(int *)((int)this + 0x788) + 0x32a0));
+      if ((0xb4 < *(int *)((int)this + 0x78c)) && (0xe4 < *(int *)((int)this + 0x78c))) {
+        iVar1 = *(int *)((int)this + 0x788);
+        *(undefined4 *)(iVar1 + 0x4020) = *(undefined4 *)(iVar1 + 0x32a0);
+        *(undefined4 *)(iVar1 + 0x4024) = *(undefined4 *)(iVar1 + 0x32a4);
+        *(undefined4 *)(iVar1 + 0x4028) = *(undefined4 *)(iVar1 + 0x32a8);
+        *(undefined4 *)(iVar1 + 0x402c) = *(undefined4 *)(iVar1 + 0x32ac);
+        return;
+      }
+    }
+  }
+  else if (param_1 == 0xb3) {
+    if (*(int *)((int)this + 0x728) != 0) {
+      return;
+    }
+    if (0xb3 < *(int *)((int)this + 0x78c)) {
+      CTKNV::PutF1(*(CTKNV **)((int)this + 0x724),0xe5,
+                   *(float *)(*(int *)((int)this + 0x788) + 0x3258));
+      if ((0xb3 < *(int *)((int)this + 0x78c)) && (0xe5 < *(int *)((int)this + 0x78c))) {
+        iVar1 = *(int *)((int)this + 0x788);
+        *(undefined4 *)(iVar1 + 0x4068) = *(undefined4 *)(iVar1 + 0x3258);
+        *(undefined4 *)(iVar1 + 0x406c) = *(undefined4 *)(iVar1 + 0x325c);
+        *(undefined4 *)(iVar1 + 0x4070) = *(undefined4 *)(iVar1 + 0x3260);
+        *(undefined4 *)(iVar1 + 0x4074) = *(undefined4 *)(iVar1 + 0x3264);
+        return;
+      }
+    }
+  }
+  else if (param_1 == 0xb7) {
+    if (*(int *)((int)this + 0x728) != 0) {
+      return;
+    }
+    if (0xb7 < *(int *)((int)this + 0x78c)) {
+      CTKNV::PutF1(*(CTKNV **)((int)this + 0x724),0xe6,
+                   *(float *)(*(int *)((int)this + 0x788) + 0x3378));
+      if ((0xb7 < *(int *)((int)this + 0x78c)) && (0xe6 < *(int *)((int)this + 0x78c))) {
+        iVar1 = *(int *)((int)this + 0x788);
+        *(undefined4 *)(iVar1 + 0x40b0) = *(undefined4 *)(iVar1 + 0x3378);
+        *(undefined4 *)(iVar1 + 0x40b4) = *(undefined4 *)(iVar1 + 0x337c);
+        *(undefined4 *)(iVar1 + 0x40b8) = *(undefined4 *)(iVar1 + 0x3380);
+        *(undefined4 *)(iVar1 + 0x40bc) = *(undefined4 *)(iVar1 + 0x3384);
+        return;
+      }
+    }
+  }
+  else if (param_1 == 0xb9) {
+    if (*(int *)((int)this + 0x728) != 0) {
+      return;
+    }
+    if (0xb9 < *(int *)((int)this + 0x78c)) {
+      CTKNV::PutF1(*(CTKNV **)((int)this + 0x724),0xe7,
+                   *(float *)(*(int *)((int)this + 0x788) + 0x3408));
+      if ((0xb9 < *(int *)((int)this + 0x78c)) && (0xe7 < *(int *)((int)this + 0x78c))) {
+        iVar1 = *(int *)((int)this + 0x788);
+        *(undefined4 *)(iVar1 + 0x40f8) = *(undefined4 *)(iVar1 + 0x3408);
+        *(undefined4 *)(iVar1 + 0x40fc) = *(undefined4 *)(iVar1 + 0x340c);
+        *(undefined4 *)(iVar1 + 0x4100) = *(undefined4 *)(iVar1 + 0x3410);
+        *(undefined4 *)(iVar1 + 0x4104) = *(undefined4 *)(iVar1 + 0x3414);
+        return;
+      }
+    }
+  }
+  else if (param_1 == 0xbb) {
+    if (*(int *)((int)this + 0x728) != 0) {
+      return;
+    }
+    if (0xbb < *(int *)((int)this + 0x78c)) {
+      CTKNV::PutF1(*(CTKNV **)((int)this + 0x724),0xe8,
+                   *(float *)(*(int *)((int)this + 0x788) + 0x3498));
+      if ((0xbb < *(int *)((int)this + 0x78c)) && (0xe8 < *(int *)((int)this + 0x78c))) {
+        iVar1 = *(int *)((int)this + 0x788);
+        *(undefined4 *)(iVar1 + 0x4140) = *(undefined4 *)(iVar1 + 0x3498);
+        *(undefined4 *)(iVar1 + 0x4144) = *(undefined4 *)(iVar1 + 0x349c);
+        *(undefined4 *)(iVar1 + 0x4148) = *(undefined4 *)(iVar1 + 0x34a0);
+        *(undefined4 *)(iVar1 + 0x414c) = *(undefined4 *)(iVar1 + 0x34a4);
+        return;
+      }
+    }
+  }
+  else if (param_1 == 0xbd) {
+    if (*(int *)((int)this + 0x728) != 0) {
+      return;
+    }
+    if (0xbd < *(int *)((int)this + 0x78c)) {
+      CTKNV::PutF1(*(CTKNV **)((int)this + 0x724),0xe9,
+                   *(float *)(*(int *)((int)this + 0x788) + 0x3528));
+      if ((0xbd < *(int *)((int)this + 0x78c)) && (0xe9 < *(int *)((int)this + 0x78c))) {
+        iVar1 = *(int *)((int)this + 0x788);
+        *(undefined4 *)(iVar1 + 0x4188) = *(undefined4 *)(iVar1 + 0x3528);
+        *(undefined4 *)(iVar1 + 0x418c) = *(undefined4 *)(iVar1 + 0x352c);
+        *(undefined4 *)(iVar1 + 0x4190) = *(undefined4 *)(iVar1 + 0x3530);
+        *(undefined4 *)(iVar1 + 0x4194) = *(undefined4 *)(iVar1 + 0x3534);
+        return;
+      }
+    }
+  }
+  else if (param_1 == 0xbf) {
+    if (*(int *)((int)this + 0x728) != 0) {
+      return;
+    }
+    if (0xbf < *(int *)((int)this + 0x78c)) {
+      CTKNV::PutF1(*(CTKNV **)((int)this + 0x724),0xea,
+                   *(float *)(*(int *)((int)this + 0x788) + 0x35b8));
+      if ((0xbf < *(int *)((int)this + 0x78c)) && (0xea < *(int *)((int)this + 0x78c))) {
+        iVar1 = *(int *)((int)this + 0x788);
+        *(undefined4 *)(iVar1 + 0x41d0) = *(undefined4 *)(iVar1 + 0x35b8);
+        *(undefined4 *)(iVar1 + 0x41d4) = *(undefined4 *)(iVar1 + 0x35bc);
+        *(undefined4 *)(iVar1 + 0x41d8) = *(undefined4 *)(iVar1 + 0x35c0);
+        *(undefined4 *)(iVar1 + 0x41dc) = *(undefined4 *)(iVar1 + 0x35c4);
+        return;
+      }
+    }
+  }
+  else if (param_1 == 0xb6) {
+    if (*(int *)((int)this + 0x728) != 1) {
+      return;
+    }
+    if (0xb6 < *(int *)((int)this + 0x78c)) {
+      CTKNV::PutF1(*(CTKNV **)((int)this + 0x724),0xe4,
+                   *(float *)(*(int *)((int)this + 0x788) + 0x3330));
+      if ((0xb6 < *(int *)((int)this + 0x78c)) && (0xe4 < *(int *)((int)this + 0x78c))) {
+        iVar1 = *(int *)((int)this + 0x788);
+        *(undefined4 *)(iVar1 + 0x4020) = *(undefined4 *)(iVar1 + 0x3330);
+        *(undefined4 *)(iVar1 + 0x4024) = *(undefined4 *)(iVar1 + 0x3334);
+        *(undefined4 *)(iVar1 + 0x4028) = *(undefined4 *)(iVar1 + 0x3338);
+        *(undefined4 *)(iVar1 + 0x402c) = *(undefined4 *)(iVar1 + 0x333c);
+        return;
+      }
+    }
+  }
+  else if (param_1 == 0xb5) {
+    if (*(int *)((int)this + 0x728) != 1) {
+      return;
+    }
+    if (0xb5 < *(int *)((int)this + 0x78c)) {
+      CTKNV::PutF1(*(CTKNV **)((int)this + 0x724),0xe5,
+                   *(float *)(*(int *)((int)this + 0x788) + 0x32e8));
+      if ((0xb5 < *(int *)((int)this + 0x78c)) && (0xe5 < *(int *)((int)this + 0x78c))) {
+        iVar1 = *(int *)((int)this + 0x788);
+        *(undefined4 *)(iVar1 + 0x4068) = *(undefined4 *)(iVar1 + 0x32e8);
+        *(undefined4 *)(iVar1 + 0x406c) = *(undefined4 *)(iVar1 + 0x32ec);
+        *(undefined4 *)(iVar1 + 0x4070) = *(undefined4 *)(iVar1 + 0x32f0);
+        *(undefined4 *)(iVar1 + 0x4074) = *(undefined4 *)(iVar1 + 0x32f4);
+        return;
+      }
+    }
+  }
+  else if (param_1 == 0xb8) {
+    if (*(int *)((int)this + 0x728) != 1) {
+      return;
+    }
+    if (0xb8 < *(int *)((int)this + 0x78c)) {
+      CTKNV::PutF1(*(CTKNV **)((int)this + 0x724),0xe6,
+                   *(float *)(*(int *)((int)this + 0x788) + 0x33c0));
+      if ((0xb8 < *(int *)((int)this + 0x78c)) && (0xe6 < *(int *)((int)this + 0x78c))) {
+        iVar1 = *(int *)((int)this + 0x788);
+        *(undefined4 *)(iVar1 + 0x40b0) = *(undefined4 *)(iVar1 + 0x33c0);
+        *(undefined4 *)(iVar1 + 0x40b4) = *(undefined4 *)(iVar1 + 0x33c4);
+        *(undefined4 *)(iVar1 + 0x40b8) = *(undefined4 *)(iVar1 + 0x33c8);
+        *(undefined4 *)(iVar1 + 0x40bc) = *(undefined4 *)(iVar1 + 0x33cc);
+        return;
+      }
+    }
+  }
+  else if (param_1 == 0xba) {
+    if (*(int *)((int)this + 0x728) != 1) {
+      return;
+    }
+    if (0xba < *(int *)((int)this + 0x78c)) {
+      CTKNV::PutF1(*(CTKNV **)((int)this + 0x724),0xe7,
+                   *(float *)(*(int *)((int)this + 0x788) + 0x3450));
+      if ((0xba < *(int *)((int)this + 0x78c)) && (0xe7 < *(int *)((int)this + 0x78c))) {
+        iVar1 = *(int *)((int)this + 0x788);
+        *(undefined4 *)(iVar1 + 0x40f8) = *(undefined4 *)(iVar1 + 0x3450);
+        *(undefined4 *)(iVar1 + 0x40fc) = *(undefined4 *)(iVar1 + 0x3454);
+        *(undefined4 *)(iVar1 + 0x4100) = *(undefined4 *)(iVar1 + 0x3458);
+        *(undefined4 *)(iVar1 + 0x4104) = *(undefined4 *)(iVar1 + 0x345c);
+        return;
+      }
+    }
+  }
+  else if (param_1 == 0xbc) {
+    if (*(int *)((int)this + 0x728) != 1) {
+      return;
+    }
+    if (0xbc < *(int *)((int)this + 0x78c)) {
+      CTKNV::PutF1(*(CTKNV **)((int)this + 0x724),0xe8,
+                   *(float *)(*(int *)((int)this + 0x788) + 0x34e0));
+      if ((0xbc < *(int *)((int)this + 0x78c)) && (0xe8 < *(int *)((int)this + 0x78c))) {
+        iVar1 = *(int *)((int)this + 0x788);
+        *(undefined4 *)(iVar1 + 0x4140) = *(undefined4 *)(iVar1 + 0x34e0);
+        *(undefined4 *)(iVar1 + 0x4144) = *(undefined4 *)(iVar1 + 0x34e4);
+        *(undefined4 *)(iVar1 + 0x4148) = *(undefined4 *)(iVar1 + 0x34e8);
+        *(undefined4 *)(iVar1 + 0x414c) = *(undefined4 *)(iVar1 + 0x34ec);
+        return;
+      }
+    }
+  }
+  else if (param_1 == 0xbe) {
+    if (*(int *)((int)this + 0x728) != 1) {
+      return;
+    }
+    if (0xbe < *(int *)((int)this + 0x78c)) {
+      CTKNV::PutF1(*(CTKNV **)((int)this + 0x724),0xe9,
+                   *(float *)(*(int *)((int)this + 0x788) + 0x3570));
+      if ((0xbe < *(int *)((int)this + 0x78c)) && (0xe9 < *(int *)((int)this + 0x78c))) {
+        iVar1 = *(int *)((int)this + 0x788);
+        *(undefined4 *)(iVar1 + 0x4188) = *(undefined4 *)(iVar1 + 0x3570);
+        *(undefined4 *)(iVar1 + 0x418c) = *(undefined4 *)(iVar1 + 0x3574);
+        *(undefined4 *)(iVar1 + 0x4190) = *(undefined4 *)(iVar1 + 0x3578);
+        *(undefined4 *)(iVar1 + 0x4194) = *(undefined4 *)(iVar1 + 0x357c);
+        return;
+      }
+    }
+  }
+  else {
+    if (param_1 != 0xc0) {
+      return;
+    }
+    if (*(int *)((int)this + 0x728) != 1) {
+      return;
+    }
+    if (0xc0 < *(int *)((int)this + 0x78c)) {
+      CTKNV::PutF1(*(CTKNV **)((int)this + 0x724),0xea,
+                   *(float *)(*(int *)((int)this + 0x788) + 0x3600));
+      if ((0xc0 < *(int *)((int)this + 0x78c)) && (0xea < *(int *)((int)this + 0x78c))) {
+        iVar1 = *(int *)((int)this + 0x788);
+        *(undefined4 *)(iVar1 + 0x41d0) = *(undefined4 *)(iVar1 + 0x3600);
+        *(undefined4 *)(iVar1 + 0x41d4) = *(undefined4 *)(iVar1 + 0x3604);
+        *(undefined4 *)(iVar1 + 0x41d8) = *(undefined4 *)(iVar1 + 0x3608);
+        *(undefined4 *)(iVar1 + 0x41dc) = *(undefined4 *)(iVar1 + 0x360c);
+        return;
+      }
+    }
+  }
+  AfxThrowInvalidArgException();
+  pcVar2 = (code *)swi(3);
+  (*pcVar2)();
+  return;
+}
+

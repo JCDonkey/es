@@ -1,0 +1,20 @@
+
+int __fastcall
+FormatString_Core_vsprintf_s
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  uVar3 = 0;
+  puVar1 = (undefined4 *)FUN_00408460();
+  iVar2 = __stdio_common_vsprintf_s(*puVar1,puVar1[1],param_1,param_2,param_3,uVar3,param_5);
+  if (iVar2 < 0) {
+    iVar2 = -1;
+  }
+  return iVar2;
+}
+

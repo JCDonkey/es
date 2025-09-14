@@ -1,0 +1,203 @@
+
+void __fastcall AES_KeyExpansion(int param_1)
+
+{
+  byte bVar1;
+  int iVar2;
+  int iVar3;
+  uint *puVar4;
+  undefined4 *puVar5;
+  int iVar6;
+  uint uVar7;
+  int iVar8;
+  byte *pbVar9;
+  uint *puVar10;
+  undefined4 *puVar11;
+  int iVar12;
+  bool bVar13;
+  int local_1c;
+  uint *local_10;
+  
+  *(undefined4 *)(param_1 + 0x3cc) = 0x10;
+  *(undefined4 *)(param_1 + 0x3c8) = 0x10;
+  builtin_strncpy((char *)(param_1 + 0x3d4),"b1eb",4);
+  builtin_strncpy((char *)(param_1 + 0x3d8),"7ad7",4);
+  builtin_strncpy((char *)(param_1 + 0x3dc),"e6ba",4);
+  builtin_strncpy((char *)(param_1 + 0x3e0),"fc8c",4);
+  memcpy((void *)(param_1 + 0x3f4),"b1eb7ad7e6bafc8c",*(size_t *)(param_1 + 0x3cc));
+  if (*(int *)(param_1 + 0x3c8) == 0x10) {
+    if (*(int *)(param_1 + 0x3cc) == 0x10) {
+      iVar2 = 10;
+      goto LAB_004024fe;
+    }
+    bVar13 = *(int *)(param_1 + 0x3cc) != 0x18;
+  }
+  else {
+    if (*(int *)(param_1 + 0x3c8) != 0x18) {
+      iVar2 = 0xe;
+      goto LAB_004024fe;
+    }
+    bVar13 = *(int *)(param_1 + 0x3cc) == 0x20;
+  }
+  iVar2 = (uint)bVar13 * 2 + 0xc;
+LAB_004024fe:
+  *(int *)(param_1 + 0x3d0) = iVar2;
+  iVar8 = 0;
+  iVar2 = *(int *)(param_1 + 0x3d0);
+  iVar6 = (int)((*(int *)(param_1 + 0x3cc) >> 0x1f & 3U) + *(int *)(param_1 + 0x3cc)) >> 2;
+  if (-1 < iVar2) {
+    puVar5 = (undefined4 *)(param_1 + 8);
+    do {
+      iVar2 = iVar6;
+      puVar11 = puVar5;
+      if (0 < iVar6) {
+        for (; iVar2 != 0; iVar2 = iVar2 + -1) {
+          *puVar11 = 0;
+          puVar11 = puVar11 + 1;
+        }
+      }
+      iVar2 = *(int *)(param_1 + 0x3d0);
+      iVar8 = iVar8 + 1;
+      puVar5 = puVar5 + 8;
+    } while (iVar8 <= iVar2);
+  }
+  iVar8 = 0;
+  if (-1 < iVar2) {
+    puVar5 = (undefined4 *)(param_1 + 0x1e8);
+    do {
+      iVar2 = iVar6;
+      puVar11 = puVar5;
+      if (0 < iVar6) {
+        for (; iVar2 != 0; iVar2 = iVar2 + -1) {
+          *puVar11 = 0;
+          puVar11 = puVar11 + 1;
+        }
+      }
+      iVar2 = *(int *)(param_1 + 0x3d0);
+      iVar8 = iVar8 + 1;
+      puVar5 = puVar5 + 8;
+    } while (iVar8 <= iVar2);
+  }
+  pbVar9 = &DAT_0045919c;
+  iVar8 = (iVar2 + 1) * iVar6;
+  local_10 = (uint *)(param_1 + 0x414);
+  iVar3 = (int)(*(int *)(param_1 + 0x3c8) + (*(int *)(param_1 + 0x3c8) >> 0x1f & 3U)) >> 2;
+  iVar2 = iVar3;
+  puVar4 = local_10;
+  if (0 < iVar3) {
+    do {
+      bVar1 = *pbVar9;
+      *puVar4 = (uint)bVar1 << 0x18;
+      uVar7 = (uint)pbVar9[1] << 0x10 | (uint)bVar1 << 0x18;
+      *puVar4 = uVar7;
+      uVar7 = (uint)pbVar9[2] << 8 | uVar7;
+      *puVar4 = uVar7;
+      *puVar4 = pbVar9[3] | uVar7;
+      iVar2 = iVar2 + -1;
+      pbVar9 = pbVar9 + 4;
+      puVar4 = puVar4 + 1;
+    } while (iVar2 != 0);
+  }
+  iVar12 = 0;
+  iVar2 = iVar12;
+  if (0 < iVar3) {
+    do {
+      if (iVar8 <= iVar2) goto LAB_004027b0;
+      iVar12 = iVar2 + 1;
+      *(uint *)(param_1 + 8 + (iVar2 % iVar6 + (iVar2 / iVar6) * 8) * 4) = *local_10;
+      uVar7 = *local_10;
+      local_10 = local_10 + 1;
+      *(uint *)(param_1 + 0x1e8 +
+               (iVar2 % iVar6 + (*(int *)(param_1 + 0x3d0) - iVar2 / iVar6) * 8) * 4) = uVar7;
+      iVar2 = iVar12;
+    } while (iVar12 < iVar3);
+  }
+  if (iVar12 < iVar8) {
+    local_10 = (uint *)&DAT_00455f68;
+    do {
+      uVar7 = *(uint *)(param_1 + 0x410 + iVar3 * 4);
+      *(uint *)(param_1 + 0x414) =
+           *(uint *)(param_1 + 0x414) ^
+           CONCAT31(CONCAT21(CONCAT11((&DAT_00459088)[(int)uVar7 >> 0x10 & 0xff] ^ (byte)*local_10,
+                                      (&DAT_00459088)[(int)uVar7 >> 8 & 0xff]),
+                             (&DAT_00459088)[uVar7 & 0xff]),
+                    (&DAT_00459088)[(int)uVar7 >> 0x18 & 0xff]);
+      if (iVar3 == 8) {
+        iVar2 = 3;
+        puVar4 = (uint *)(param_1 + 0x418);
+        do {
+          *puVar4 = *puVar4 ^ puVar4[-1];
+          iVar2 = iVar2 + -1;
+          puVar4 = puVar4 + 1;
+        } while (iVar2 != 0);
+        uVar7 = *(uint *)(param_1 + 0x420);
+        iVar2 = 3;
+        *(uint *)(param_1 + 0x424) =
+             *(uint *)(param_1 + 0x424) ^
+             CONCAT31(CONCAT21(CONCAT11((&DAT_00459088)[(int)uVar7 >> 0x18 & 0xff],
+                                        (&DAT_00459088)[(int)uVar7 >> 0x10 & 0xff]),
+                               (&DAT_00459088)[(int)uVar7 >> 8 & 0xff]),
+                      (&DAT_00459088)[uVar7 & 0xff]);
+        puVar4 = (uint *)(param_1 + 0x428);
+        do {
+          *puVar4 = *puVar4 ^ puVar4[-1];
+          iVar2 = iVar2 + -1;
+          puVar4 = puVar4 + 1;
+        } while (iVar2 != 0);
+      }
+      else if (1 < iVar3) {
+        iVar2 = iVar3 + -1;
+        puVar4 = (uint *)(param_1 + 0x418);
+        do {
+          *puVar4 = *puVar4 ^ puVar4[-1];
+          iVar2 = iVar2 + -1;
+          puVar4 = puVar4 + 1;
+        } while (iVar2 != 0);
+      }
+      puVar5 = (undefined4 *)(param_1 + 0x414);
+      local_1c = 0;
+      iVar2 = iVar12;
+      if (0 < iVar3) {
+        do {
+          if (iVar8 <= iVar2) goto LAB_004027b0;
+          iVar12 = iVar2 + 1;
+          *(undefined4 *)(param_1 + 8 + (iVar2 % iVar6 + (iVar2 / iVar6) * 8) * 4) = *puVar5;
+          *(undefined4 *)
+           (param_1 + 0x1e8 + (iVar2 % iVar6 + (*(int *)(param_1 + 0x3d0) - iVar2 / iVar6) * 8) * 4)
+               = *puVar5;
+          local_1c = local_1c + 1;
+          puVar5 = puVar5 + 1;
+          iVar2 = iVar12;
+        } while (local_1c < iVar3);
+      }
+      local_10 = (uint *)((int)local_10 + 1);
+    } while (iVar12 < iVar8);
+  }
+LAB_004027b0:
+  local_1c = 1;
+  if (*(int *)(param_1 + 0x3d0) < 2) {
+    *(undefined1 *)(param_1 + 4) = 1;
+    return;
+  }
+  puVar4 = (uint *)(param_1 + 0x208);
+  do {
+    puVar10 = puVar4;
+    iVar2 = iVar6;
+    if (0 < iVar6) {
+      do {
+        uVar7 = *puVar10;
+        *puVar10 = *(uint *)(&DAT_00456b88 + ((int)uVar7 >> 0x18 & 0xffU) * 4) ^
+                   *(uint *)(&DAT_00456788 + ((int)uVar7 >> 0x10 & 0xffU) * 4) ^
+                   *(uint *)(&DAT_00456388 + ((int)uVar7 >> 8 & 0xffU) * 4) ^
+                   *(uint *)(&DAT_00455f88 + (uVar7 & 0xff) * 4);
+        iVar2 = iVar2 + -1;
+        puVar10 = puVar10 + 1;
+      } while (iVar2 != 0);
+    }
+    local_1c = local_1c + 1;
+    puVar4 = puVar4 + 8;
+  } while (local_1c < *(int *)(param_1 + 0x3d0));
+  *(undefined1 *)(param_1 + 4) = 1;
+  return;
+}
+

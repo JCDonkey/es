@@ -1,0 +1,13 @@
+
+void PostConnection_Stub(void)
+
+{
+  uint unaff_EBP;
+  undefined4 uStack0000000c;
+  
+  ExceptionList = *(void **)(unaff_EBP - 0xc);
+  uStack0000000c = 0x42b2b0;
+  __security_check_cookie(*(uint *)(unaff_EBP - 0x14) ^ unaff_EBP);
+  return;
+}
+

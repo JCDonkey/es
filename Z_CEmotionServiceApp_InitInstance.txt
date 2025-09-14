@@ -1,0 +1,163 @@
+
+/* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
+/* 这是整个应用程序 (CWinApp)
+   的入口点，负责初始化、检查授权并创建主窗口，这正是 InitInstance
+   方法的职责 。我加入了CEmotionServiceApp
+   作为推测的类名前缀，以表明它的身份。 */
+
+void __fastcall Z_CEmotionServiceApp_InitInstance(CWinApp *param_1)
+
+{
+  wchar_t wVar1;
+  char cVar2;
+  wchar_t *pwVar3;
+  Hierarchy *pHVar4;
+  Logger *pLVar5;
+  int *piVar6;
+  CRuntimeClass *pCVar7;
+  int iVar8;
+  wchar_t *pwVar9;
+  undefined4 extraout_ECX;
+  LPCWSTR extraout_ECX_00;
+  LPCWSTR extraout_ECX_01;
+  void *pvVar10;
+  LPCWSTR pWVar11;
+  undefined4 uVar12;
+  uint uVar13;
+  undefined **local_4fa8 [52];
+  CStringT<> local_4ed8 [4];
+  CStringT<> local_4ed4 [4];
+  INITCOMMONCONTROLSEX local_4ed0;
+  Logger local_4ec8 [8];
+  CStringT<> local_4ec0 [4];
+  CStringT<> local_4ebc [4];
+  CStringT<> local_4eb8 [4];
+  CShellManager *local_4eb4;
+  CDialog local_4eb0 [20084];
+  undefined4 local_3c;
+  undefined4 local_2c;
+  uint local_28;
+  uint local_24;
+  undefined1 *puStack_20;
+  void *local_1c;
+  undefined1 *puStack_18;
+  undefined4 local_14;
+  
+  puStack_20 = &stack0xfffffffc;
+  local_14 = 0xffffffff;
+  puStack_18 = &LAB_0044c8b9;
+  local_1c = ExceptionList;
+  local_24 = (uint)QWORD_0046c2d0 ^ (uint)&stack0xfffffff0;
+  ExceptionList = &local_1c;
+  CWinApp::InitInstance(param_1);
+  local_4ed0.dwSize = 8;
+  local_4ed0.dwICC = 0xff;
+  InitCommonControlsEx(&local_4ed0);
+  AfxEnableControlContainer((COccManager *)0x0);
+  log4cplus::initialize();
+  uVar12 = extraout_ECX;
+  ATL::CStringT<>::CStringT<>((CStringT<> *)&stack0xffffb048,L"config\\log4cplus.properties");
+  FUN_004033c0(local_4ec0,uVar12);
+  local_14 = 0;
+  pwVar3 = ATL::CStringT<>::AllocSysString(local_4ec0);
+  local_2c = 0;
+  local_28 = 7;
+  local_3c = (void *)((uint)local_3c._2_2_ << 0x10);
+  pwVar9 = pwVar3;
+  do {
+    wVar1 = *pwVar9;
+    pwVar9 = pwVar9 + 1;
+  } while (wVar1 != L'\0');
+  FUN_00406840(&local_3c,pwVar3,(int)pwVar9 - (int)(pwVar3 + 1) >> 1);
+  uVar13 = 0;
+  local_14._0_1_ = 1;
+  pHVar4 = log4cplus::Logger::getDefaultHierarchy();
+  log4cplus::PropertyConfigurator::doConfigure((basic_string<> *)&local_3c,pHVar4,uVar13);
+  pLVar5 = (Logger *)log4cplus::Logger::getRoot();
+  log4cplus::Logger::operator=((Logger *)(param_1 + 0x1e4),pLVar5);
+  log4cplus::Logger::~Logger(local_4ec8);
+  local_4eb4 = (CShellManager *)operator_new(0xc);
+  local_14._0_1_ = 2;
+  if (local_4eb4 == (CShellManager *)0x0) {
+    piVar6 = (int *)0x0;
+  }
+  else {
+    piVar6 = (int *)CShellManager::CShellManager(local_4eb4);
+  }
+  local_14._0_1_ = 1;
+  pCVar7 = CMFCVisualManagerWindows::GetThisClass();
+  CMFCVisualManager::SetDefaultManager(pCVar7);
+  CWinApp::SetRegistryKey(param_1,L"EmotionService");
+  pWVar11 = extraout_ECX_00;
+  ATL::CStringT<>::CStringT<>((CStringT<> *)&stack0xffffb048,L"limitKey");
+  FUN_00403c20(local_4ebc,pWVar11);
+  local_14._0_1_ = 3;
+  FUN_004038b0(local_4eb8);
+  local_4eb4 = (CShellManager *)&stack0xffffb048;
+  local_14._0_1_ = 4;
+  ATL::CStringT<>::CStringT<>((CStringT<> *)&stack0xffffb048,local_4eb8);
+  local_14._0_1_ = 5;
+  pWVar11 = extraout_ECX_01;
+  ATL::CStringT<>::CStringT<>((CStringT<> *)&stack0xffffb044,local_4ebc);
+  local_14._0_1_ = 4;
+  cVar2 = ValidateLicenseKey(pWVar11);
+  if (cVar2 == '\0') {
+    CDialogEx::CDialogEx((CDialogEx *)local_4fa8,0x67,(CWnd *)0x0);
+    local_4fa8[0] = CLicenseDlg::vftable;
+    ATL::CStringT<>::CStringT<>(local_4ed8);
+    ATL::CStringT<>::CStringT<>(local_4ed4);
+    local_14._0_1_ = 6;
+    iVar8 = CDialog::DoModal((CDialog *)local_4fa8);
+    if (iVar8 != 1) {
+      FUN_0042a2c0((CDialog *)local_4fa8);
+      goto LAB_0040d936;
+    }
+    local_14._0_1_ = 4;
+    FUN_0042a2c0((CDialog *)local_4fa8);
+  }
+  cVar2 = LoadApplicationConfig((int)param_1);
+  if (cVar2 != '\0') {
+    if (*(int *)(param_1 + 0xf0) == 0) {
+      pwVar9 = AfxRegisterWndClass(0,(HICON__ *)0x0,(HBRUSH__ *)0x0,(HICON__ *)0x0);
+      iVar8 = (**(code **)(*(int *)(param_1 + 0xd0) + 100))
+                        (0,pwVar9,&PTR_0045966c,0x80000000,0x80000000,0x80000000,0x80000000,
+                         0x80000000,0);
+      if (iVar8 == 0) goto LAB_0040d936;
+    }
+    Z_CEmotionServiceDlg_Constructor(local_4eb0,(CWnd *)(param_1 + 0xd0));
+    local_14._0_1_ = 7;
+    *(CDialog **)(param_1 + 0x20) = local_4eb0;
+    CDialog::Create(local_4eb0,(wchar_t *)0x66,(CWnd *)0x0);
+    CWnd::ShowWindow((CWnd *)local_4eb0,0);
+    CWnd::RunModalLoop((CWnd *)local_4eb0,0);
+    if (*(int *)(param_1 + 0xf0) != 0) {
+      (**(code **)(*(int *)(param_1 + 0xd0) + 0x68))();
+    }
+    if (piVar6 != (int *)0x0) {
+      (**(code **)(*piVar6 + 4))();
+    }
+    FUN_0040d9d0(local_4eb0);
+  }
+LAB_0040d936:
+  ATL::CStringT<>::~CStringT<>(local_4eb8);
+  ATL::CStringT<>::~CStringT<>(local_4ebc);
+  if (7 < local_28) {
+    pvVar10 = local_3c;
+    if (0xfff < local_28 * 2 + 2) {
+      pvVar10 = *(void **)((int)local_3c + -4);
+      if (0x1f < (uint)((int)local_3c + (-4 - (int)pvVar10))) {
+                    /* WARNING: Subroutine does not return */
+        _invalid_parameter_noinfo_noreturn();
+      }
+    }
+    FUN_00449eed(pvVar10);
+  }
+  local_2c = 0;
+  local_28 = 7;
+  local_3c = (void *)((uint)local_3c & 0xffff0000);
+  ATL::CStringT<>::~CStringT<>(local_4ec0);
+  ExceptionList = local_1c;
+  __security_check_cookie(local_24 ^ (uint)&stack0xfffffff0);
+  return;
+}
+

@@ -1,0 +1,30 @@
+
+void GetCurrentTime_AsUnixTimestamp(void)
+
+{
+  _FILETIME local_40;
+  undefined4 local_34;
+  _SYSTEMTIME local_30;
+  uint local_14;
+  
+  local_14 = (uint)QWORD_0046c2d0 ^ (uint)&local_40;
+  local_34 = 0;
+  local_40.dwLowDateTime = 0;
+  local_40.dwHighDateTime = 0;
+  local_30.wYear = 0;
+  local_30.wMonth = 0;
+  local_30.wDayOfWeek = 0;
+  local_30.wDay = 0;
+  local_30.wHour = 0;
+  local_30.wMinute = 0;
+  local_30.wSecond = 0;
+  local_30.wMilliseconds = 0;
+  GetSystemTime(&local_30);
+  SystemTimeToFileTime(&local_30,&local_40);
+  __aulldiv(local_40.dwLowDateTime + 0x2ac18000,
+            local_40.dwHighDateTime + 0xfe624e21 + (uint)(0xd53e7fff < local_40.dwLowDateTime),10000
+            ,0);
+  __security_check_cookie(local_14 ^ (uint)&local_40);
+  return;
+}
+

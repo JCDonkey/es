@@ -1,0 +1,120 @@
+
+undefined4 CEThreadPool_WorkerThreadProc(void *param_1)
+
+{
+  int *piVar1;
+  int *piVar2;
+  int *piVar3;
+  char cVar4;
+  DWORD DVar5;
+  DWORD DVar6;
+  undefined1 *puVar7;
+  int iVar8;
+  HANDLE pvVar9;
+  int iVar10;
+  int *piVar11;
+  wchar_t *pwVar12;
+  HANDLE local_1c;
+  int local_18;
+  int local_14;
+  DWORD local_10;
+  int *local_c;
+  
+  DVar5 = GetCurrentThreadId();
+  if (param_1 == (void *)0x0) {
+    FUN_00424810(L"CEThreadPool:Param Error in _ThreadProc %d \n");
+    return 0xffffffff;
+  }
+  local_1c = (HANDLE)0x0;
+  local_18 = 0;
+  pvVar9 = (HANDLE)0x0;
+  local_10 = DVar5;
+  EnterCriticalSection((LPCRITICAL_SECTION)((int)param_1 + 0x2c));
+  for (iVar8 = *(int *)((int)param_1 + 0x4c); iVar8 != *(int *)((int)param_1 + 0x50);
+      iVar8 = iVar8 + 0x14) {
+    if (DVar5 == *(DWORD *)(iVar8 + 0x10)) {
+      pvVar9 = *(HANDLE *)(iVar8 + 4);
+      break;
+    }
+  }
+  LeaveCriticalSection((LPCRITICAL_SECTION)((int)param_1 + 0x2c));
+  iVar10 = 0;
+  local_1c = pvVar9;
+  EnterCriticalSection((LPCRITICAL_SECTION)((int)param_1 + 0x2c));
+  for (iVar8 = *(int *)((int)param_1 + 0x4c); iVar8 != *(int *)((int)param_1 + 0x50);
+      iVar8 = iVar8 + 0x14) {
+    if (DVar5 == *(DWORD *)(iVar8 + 0x10)) {
+      iVar10 = *(int *)(iVar8 + 0xc);
+      break;
+    }
+  }
+  LeaveCriticalSection((LPCRITICAL_SECTION)((int)param_1 + 0x2c));
+  local_c = (int *)0x0;
+  local_14 = 1;
+  local_18 = iVar10;
+  DVar6 = WaitForMultipleObjects(2,&local_1c,0,0xffffffff);
+  do {
+    if (DVar6 != 0) {
+      pwVar12 = L"CEThreadPool:_ThreadProc %d Exit 1\n";
+LAB_00424bec:
+      GetCurrentThreadId();
+      FUN_00424810(pwVar12);
+      return 0;
+    }
+    EnterCriticalSection((LPCRITICAL_SECTION)((int)param_1 + 0x14));
+    piVar1 = *(int **)((int)param_1 + 0x44);
+    piVar2 = (int *)*piVar1;
+    if (piVar1 == piVar2) {
+      FUN_00424810(L"CEThreadPool:Can\'t get any task.\n");
+      piVar11 = local_c;
+    }
+    else {
+      FUN_00424810(L"CEThreadPool:Get a task from the list\n");
+      piVar11 = (int *)piVar2[2];
+      piVar3 = (int *)**(undefined4 **)((int)param_1 + 0x44);
+      *(int *)piVar3[1] = *piVar3;
+      *(int *)(*piVar3 + 4) = piVar3[1];
+      *(int *)((int)param_1 + 0x48) = *(int *)((int)param_1 + 0x48) + -1;
+      local_c = piVar11;
+      FUN_00449eed(piVar3);
+    }
+    LeaveCriticalSection((LPCRITICAL_SECTION)((int)param_1 + 0x14));
+    if ((piVar1 == piVar2) || (piVar11 == (int *)0x0)) {
+      GetCurrentThreadId();
+      FUN_00424810(L"CEThreadPool:_ThreadProc %d Can\'t get at task!\n");
+    }
+    else {
+      piVar11[1] = local_18;
+      EnterCriticalSection((LPCRITICAL_SECTION)((int)param_1 + 0x2c));
+      puVar7 = *(undefined1 **)((int)param_1 + 0x4c);
+      if (puVar7 != *(undefined1 **)((int)param_1 + 0x50)) {
+        do {
+          if (DVar5 == *(DWORD *)(puVar7 + 0x10)) {
+            *puVar7 = 0;
+          }
+          puVar7 = puVar7 + 0x14;
+        } while (puVar7 != *(undefined1 **)((int)param_1 + 0x50));
+      }
+      LeaveCriticalSection((LPCRITICAL_SECTION)((int)param_1 + 0x2c));
+      cVar4 = (**(code **)(*piVar11 + 8))();
+      local_14 = (**(code **)(*piVar11 + 4))();
+      DVar5 = local_10;
+      if (cVar4 != '\0') {
+        GetCurrentThreadId();
+        FUN_00424810(
+                    L"CEThreadPool:Task of _ThreadProc %d is completed,delete the object of the task \n"
+                    );
+        (**(code **)*piVar11)(1);
+        local_c = (int *)0x0;
+        DVar5 = local_10;
+      }
+    }
+    cVar4 = FUN_004251c0(param_1,DVar5);
+    if ((local_14 == 0) || (cVar4 != '\0')) {
+      pwVar12 = L"CEThreadPool:_ThreadProc %d Exit 0\n";
+      goto LAB_00424bec;
+    }
+    DVar6 = WaitForMultipleObjects(2,&local_1c,0,0xffffffff);
+  } while( true );
+}
+

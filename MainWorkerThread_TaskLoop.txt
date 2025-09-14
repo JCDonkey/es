@@ -1,0 +1,52 @@
+
+/* 主工作线程的循环体。它在一个无限循环中运行，不断调用函数获取新任务，然后休眠
+    */
+
+void MainWorkerThread_TaskLoop(int param_1)
+
+{
+  undefined4 *puVar1;
+  undefined1 local_3c [4];
+  CStringT<> local_38 [4];
+  CStringT<> local_34 [4];
+  CStringT<> local_30 [12];
+  CStringT<> local_24 [8];
+  CStringT<> local_1c [4];
+  CStringT<> local_18 [8];
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  local_8 = 0xffffffff;
+  puStack_c = &LAB_0044ca48;
+  local_10 = ExceptionList;
+  ExceptionList = &local_10;
+  do {
+    if (*(int *)(param_1 + 0x74c) == 1) {
+      puVar1 = (undefined4 *)GetNextVideoTaskFromDB(local_3c);
+      local_8 = 0;
+      *(undefined4 *)(param_1 + 0x49a4) = *puVar1;
+      ATL::CStringT<>::operator=((CStringT<> *)(param_1 + 0x49a8),(CStringT<> *)(puVar1 + 1));
+      ATL::CStringT<>::operator=((CStringT<> *)(param_1 + 0x49ac),(CStringT<> *)(puVar1 + 2));
+      ATL::CStringT<>::operator=((CStringT<> *)(param_1 + 0x49b0),(CStringT<> *)(puVar1 + 3));
+      *(undefined4 *)(param_1 + 0x49b4) = puVar1[4];
+      *(undefined4 *)(param_1 + 0x49b8) = puVar1[5];
+      ATL::CStringT<>::operator=((CStringT<> *)(param_1 + 0x49bc),(CStringT<> *)(puVar1 + 6));
+      *(undefined4 *)(param_1 + 0x49c0) = puVar1[7];
+      ATL::CStringT<>::operator=((CStringT<> *)(param_1 + 0x49c4),(CStringT<> *)(puVar1 + 8));
+      ATL::CStringT<>::operator=((CStringT<> *)(param_1 + 0x49c8),(CStringT<> *)(puVar1 + 9));
+      local_8 = 0xffffffff;
+      ATL::CStringT<>::~CStringT<>(local_18);
+      ATL::CStringT<>::~CStringT<>(local_1c);
+      ATL::CStringT<>::~CStringT<>(local_24);
+      ATL::CStringT<>::~CStringT<>(local_30);
+      ATL::CStringT<>::~CStringT<>(local_34);
+      ATL::CStringT<>::~CStringT<>(local_38);
+      if ((*(int *)(param_1 + 0x49b0) != 0) && (*(int *)(*(int *)(param_1 + 0x49bc) + -0xc) != 0)) {
+        *(undefined4 *)(param_1 + 0x74c) = 2;
+      }
+    }
+    Sleep(*(DWORD *)(param_1 + 0x764));
+  } while( true );
+}
+

@@ -1,0 +1,8 @@
+
+void __thiscall FormatSQLString(void *this,undefined4 param_1,undefined4 param_2)
+
+{
+  FormatString_Core_vsprintf_s(param_1,0x400,param_2,this,&stack0x0000000c);
+  return;
+}
+

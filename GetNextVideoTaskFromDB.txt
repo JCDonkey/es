@@ -1,0 +1,339 @@
+
+/* 从数据库获取任务的函数。它通过执行SQL查询来获取一个待处理的视频任务，更新其状态，并返回视频路径等信息
+    */
+
+void GetNextVideoTaskFromDB(void *param_1)
+
+{
+  char cVar1;
+  int *piVar2;
+  undefined4 *puVar3;
+  char ****ppppcVar4;
+  int *piVar5;
+  int *piVar6;
+  int iVar7;
+  SQLString *pSVar8;
+  char *pcVar9;
+  char *pcVar10;
+  undefined1 *extraout_ECX;
+  undefined1 *extraout_ECX_00;
+  undefined1 *puVar11;
+  void *pvVar12;
+  undefined4 ****ppppuVar13;
+  uint uStack_640;
+  __time64_t local_62c;
+  void *local_620;
+  int *local_61c;
+  void *local_618;
+  undefined4 local_614;
+  int *local_610;
+  uint local_60c;
+  LPCWSTR local_608;
+  int local_604;
+  CStringT<> local_600 [4];
+  CStringT<> local_5fc [4];
+  LPCWSTR local_5f8 [3];
+  CStringT<> local_5ec [4];
+  undefined4 local_5e8;
+  CStringT<> local_5e4 [4];
+  CStringT<> local_5e0 [7];
+  char local_5d9;
+  undefined1 *local_5d8;
+  undefined1 local_5d4 [132];
+  undefined1 *local_550;
+  undefined1 local_54c [132];
+  SQLString local_4c8 [24];
+  undefined4 ***local_4b0 [4];
+  undefined4 local_4a0;
+  uint local_49c;
+  void *local_498 [5];
+  uint local_484;
+  void *local_480 [4];
+  undefined4 local_470;
+  uint local_46c;
+  char ***local_468 [4];
+  undefined4 local_458;
+  uint local_454;
+  SQLString local_450 [24];
+  SQLString local_438 [24];
+  char local_420 [1028];
+  uint local_1c;
+  undefined1 *local_14;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  local_8 = 0xffffffff;
+  puStack_c = &LAB_0044de40;
+  local_10 = ExceptionList;
+  uStack_640 = (uint)QWORD_0046c2d0 ^ (uint)&stack0xfffffffc;
+  local_14 = (undefined1 *)&uStack_640;
+  ExceptionList = &local_10;
+  local_618 = param_1;
+  local_620 = param_1;
+  local_614 = 0;
+  local_1c = uStack_640;
+  ATL::CStringT<>::CStringT<>(local_600);
+  ATL::CStringT<>::CStringT<>(local_5fc);
+  ATL::CStringT<>::CStringT<>((CStringT<> *)local_5f8);
+  ATL::CStringT<>::CStringT<>(local_5ec);
+  ATL::CStringT<>::CStringT<>(local_5e4);
+  ATL::CStringT<>::CStringT<>(local_5e0);
+  local_8 = 0;
+  local_604 = 0;
+  local_610 = (int *)0x0;
+  memset(local_420,0,0x400);
+  piVar2 = (int *)ConnectToDatabase(&DAT_00474498);
+  local_61c = piVar2;
+  if ((piVar2 == (int *)0x0) || (cVar1 = (**(code **)(*piVar2 + 0x44))(), cVar1 == '\0')) {
+    FUN_004240f0(param_1,&local_604);
+    ATL::CStringT<>::~CStringT<>(local_5e0);
+    ATL::CStringT<>::~CStringT<>(local_5e4);
+    ATL::CStringT<>::~CStringT<>(local_5ec);
+    ATL::CStringT<>::~CStringT<>((CStringT<> *)local_5f8);
+    ATL::CStringT<>::~CStringT<>(local_5fc);
+    ATL::CStringT<>::~CStringT<>(local_600);
+    ExceptionList = local_10;
+    __security_check_cookie(local_1c ^ (uint)&stack0xfffffffc);
+    return;
+  }
+  local_8._0_1_ = 1;
+  FUN_004050d0(&local_62c);
+  FUN_00404ff0(&local_62c,(CStringT<> *)&local_608,"%Y-%m-%d %H:%M:%S");
+  local_60c = 4;
+  local_8._0_1_ = 2;
+  puVar3 = FUN_00404980(&local_550,local_608);
+  local_8 = CONCAT31(local_8._1_3_,3);
+  pcVar9 = (char *)*puVar3;
+  local_4a0 = 0;
+  local_49c = 0xf;
+  local_4b0[0] = (undefined4 ***)((uint)local_4b0[0] & 0xffffff00);
+  pcVar10 = pcVar9;
+  do {
+    cVar1 = *pcVar10;
+    pcVar10 = pcVar10 + 1;
+  } while (cVar1 != '\0');
+  FUN_00402cd0(local_4b0,pcVar9,(int)pcVar10 - (int)(pcVar9 + 1));
+  if (local_550 != local_54c) {
+    free(local_550);
+  }
+  local_8._0_1_ = 6;
+  ATL::CStringT<>::~CStringT<>((CStringT<> *)&local_608);
+  puVar3 = FUN_00404980(&local_5d8,DAT_00474450);
+  local_8._0_1_ = 7;
+  pcVar9 = (char *)*puVar3;
+  local_470 = 0;
+  local_46c = 0xf;
+  local_480[0] = (void *)((uint)local_480[0] & 0xffffff00);
+  pcVar10 = pcVar9;
+  do {
+    cVar1 = *pcVar10;
+    pcVar10 = pcVar10 + 1;
+  } while (cVar1 != '\0');
+  FUN_00402cd0(local_480,pcVar9,(int)pcVar10 - (int)(pcVar9 + 1));
+  local_8._0_1_ = 9;
+  puVar11 = local_5d4;
+  if (local_5d8 != puVar11) {
+    free(local_5d8);
+    puVar11 = extraout_ECX;
+  }
+  FormatSQLString(puVar11,local_420,
+                  "select `rid`,`user_id`,`video_id`,`kid_id` from `emotion_user_video` where status =1 and video_status=1 order by rid desc limit 1"
+                 );
+  puVar3 = FUN_00404980(&local_550,DAT_0047447c);
+  local_8._0_1_ = 10;
+  pcVar9 = (char *)*puVar3;
+  local_458 = 0;
+  local_454 = 0xf;
+  local_468[0] = (char ***)((uint)local_468[0] & 0xffffff00);
+  pcVar10 = pcVar9;
+  do {
+    cVar1 = *pcVar10;
+    pcVar10 = pcVar10 + 1;
+  } while (cVar1 != '\0');
+  FUN_00402cd0(local_468,pcVar9,(int)pcVar10 - (int)(pcVar9 + 1));
+  local_8._0_1_ = 0xc;
+  if (local_550 != local_54c) {
+    free(local_550);
+  }
+  ppppcVar4 = local_468;
+  if (0xf < local_454) {
+    ppppcVar4 = (char ****)local_468[0];
+  }
+  sql::SQLString::SQLString((SQLString *)local_498,(char *)ppppcVar4);
+  local_8._0_1_ = 0xd;
+  (**(code **)(*piVar2 + 0x7c))(local_498);
+  local_8._0_1_ = 0xc;
+  sql::SQLString::~SQLString((SQLString *)local_498);
+  (**(code **)(*piVar2 + 0x74))(0);
+  piVar5 = (int *)(**(code **)(*piVar2 + 8))();
+  local_610 = piVar5;
+  sql::SQLString::SQLString((SQLString *)local_498,local_420);
+  local_8._0_1_ = 0xe;
+  piVar6 = (int *)(**(code **)(*piVar5 + 0x18))(local_498);
+  local_8._0_1_ = 0xc;
+  sql::SQLString::~SQLString((SQLString *)local_498);
+  cVar1 = (**(code **)(*piVar6 + 0xb8))();
+  if (cVar1 != '\0') {
+    sql::SQLString::SQLString(local_438,"rid");
+    local_8 = CONCAT31(local_8._1_3_,0xf);
+    local_60c = 6;
+    local_614 = 6;
+    iVar7 = (**(code **)(*piVar6 + 0x50))(local_438);
+    local_5d9 = '\x01';
+    if (0 < iVar7) goto LAB_004239d8;
+  }
+  local_5d9 = '\0';
+LAB_004239d8:
+  local_8._0_1_ = 0xc;
+  local_8._1_3_ = 0;
+  if ((local_60c & 2) != 0) {
+    sql::SQLString::~SQLString(local_438);
+  }
+  if (local_5d9 == '\0') {
+    iVar7 = 0;
+  }
+  else {
+    sql::SQLString::SQLString(local_438,"rid");
+    local_8._0_1_ = 0x10;
+    local_604 = (**(code **)(*piVar6 + 0x50))(local_438);
+    local_8._0_1_ = 0xc;
+    sql::SQLString::~SQLString(local_438);
+    sql::SQLString::SQLString(local_438,"user_id");
+    local_8._0_1_ = 0x11;
+    pSVar8 = (SQLString *)(**(code **)(*piVar6 + 0x84))(local_450,local_438);
+    local_8._0_1_ = 0x12;
+    pcVar9 = sql::SQLString::c_str(pSVar8);
+    ATL::CStringT<>::operator=(local_600,pcVar9);
+    sql::SQLString::~SQLString(local_450);
+    local_8._0_1_ = 0xc;
+    sql::SQLString::~SQLString(local_438);
+    sql::SQLString::SQLString(local_438,"kid_id");
+    local_8._0_1_ = 0x13;
+    pSVar8 = (SQLString *)(**(code **)(*piVar6 + 0x84))(local_450,local_438);
+    local_8._0_1_ = 0x14;
+    pcVar9 = sql::SQLString::c_str(pSVar8);
+    ATL::CStringT<>::operator=(local_5fc,pcVar9);
+    sql::SQLString::~SQLString(local_450);
+    local_8._0_1_ = 0xc;
+    sql::SQLString::~SQLString(local_438);
+    sql::SQLString::SQLString(local_438,"video_id");
+    local_8._0_1_ = 0x15;
+    pSVar8 = (SQLString *)(**(code **)(*piVar6 + 0x84))(local_450,local_438);
+    local_8._0_1_ = 0x16;
+    pcVar9 = sql::SQLString::c_str(pSVar8);
+    ATL::CStringT<>::operator=((CStringT<> *)local_5f8,pcVar9);
+    sql::SQLString::~SQLString(local_450);
+    local_8._0_1_ = 0xc;
+    sql::SQLString::~SQLString(local_438);
+    ppppuVar13 = local_4b0;
+    if (0xf < local_49c) {
+      ppppuVar13 = (undefined4 ****)local_4b0[0];
+    }
+    FormatSQLString(ppppuVar13,local_420,
+                    "update `emotion_user_video` set `video_status`=2,`version`=1,`analyse_engine`=\ '%s\',`updated_at`=\'%s\' where rid=%d and version=0"
+                   );
+    sql::SQLString::SQLString(local_438,local_420);
+    local_8._0_1_ = 0x17;
+    iVar7 = (**(code **)(*piVar5 + 0x1c))(local_438);
+    local_8._0_1_ = 0xc;
+    sql::SQLString::~SQLString(local_438);
+  }
+  (**(code **)(*piVar2 + 0x10))();
+  (**(code **)(*piVar2 + 0x74))(1);
+  if (local_604 != 0) {
+    if (iVar7 < 1) {
+      local_604 = 0;
+    }
+    else {
+      puVar3 = FUN_00404980(&local_5d8,local_5f8[0]);
+      local_8._0_1_ = 0x18;
+      std::basic_string<>::basic_string<>((basic_string<> *)local_498,(char *)*puVar3);
+      local_8._0_1_ = 0x1a;
+      puVar11 = local_5d4;
+      if (local_5d8 != puVar11) {
+        free(local_5d8);
+        puVar11 = extraout_ECX_00;
+      }
+      FormatSQLString(puVar11,local_420,
+                      "select `video_path`,`video_origin` from `emotion_video` where `video_id`=\'%s \'"
+                     );
+      sql::SQLString::SQLString(local_438,local_420);
+      local_8._0_1_ = 0x1b;
+      piVar6 = (int *)(**(code **)(*piVar5 + 0x18))(local_438);
+      local_8._0_1_ = 0x1a;
+      sql::SQLString::~SQLString(local_438);
+      cVar1 = (**(code **)(*piVar6 + 0xb8))();
+      if (cVar1 != '\0') {
+        sql::SQLString::SQLString(local_450,"video_path");
+        local_8._0_1_ = 0x1c;
+        pSVar8 = (SQLString *)(**(code **)(*piVar6 + 0x84))(local_4c8,local_450);
+        local_8._0_1_ = 0x1d;
+        pcVar9 = sql::SQLString::c_str(pSVar8);
+        ATL::CStringT<>::operator=(local_5ec,pcVar9);
+        sql::SQLString::~SQLString(local_4c8);
+        local_8._0_1_ = 0x1a;
+        sql::SQLString::~SQLString(local_450);
+        sql::SQLString::SQLString(local_450,"video_origin");
+        local_8._0_1_ = 0x1e;
+        local_5e8 = (**(code **)(*piVar6 + 0x50))(local_450);
+        sql::SQLString::~SQLString(local_450);
+      }
+      local_8._0_1_ = 0xc;
+      if (0xf < local_484) {
+        pvVar12 = local_498[0];
+        if ((0xfff < local_484 + 1) &&
+           (pvVar12 = *(void **)((int)local_498[0] + -4),
+           0x1f < (uint)((int)local_498[0] + (-4 - (int)pvVar12)))) {
+                    /* WARNING: Subroutine does not return */
+          _invalid_parameter_noinfo_noreturn();
+        }
+        FUN_00449eed(pvVar12);
+      }
+    }
+  }
+  (**(code **)(*piVar5 + 0x10))();
+  FUN_0042b2c0(piVar2);
+  local_8._0_1_ = 9;
+  if (0xf < local_454) {
+    ppppcVar4 = (char ****)local_468[0];
+    if ((0xfff < local_454 + 1) &&
+       (ppppcVar4 = (char ****)local_468[0][-1],
+       (char *)0x1f < (char *)((int)local_468[0] + (-4 - (int)ppppcVar4)))) {
+                    /* WARNING: Subroutine does not return */
+      _invalid_parameter_noinfo_noreturn();
+    }
+    FUN_00449eed(ppppcVar4);
+  }
+  local_8._0_1_ = 6;
+  local_458 = 0;
+  local_454 = 0xf;
+  local_468[0] = (char ***)((uint)local_468[0] & 0xffffff00);
+  if (0xf < local_46c) {
+    pvVar12 = local_480[0];
+    if ((0xfff < local_46c + 1) &&
+       (pvVar12 = *(void **)((int)local_480[0] + -4),
+       0x1f < (uint)((int)local_480[0] + (-4 - (int)pvVar12)))) {
+                    /* WARNING: Subroutine does not return */
+      _invalid_parameter_noinfo_noreturn();
+    }
+    FUN_00449eed(pvVar12);
+  }
+  local_8 = CONCAT31(local_8._1_3_,1);
+  local_470 = 0;
+  local_46c = 0xf;
+  local_480[0] = (void *)((uint)local_480[0] & 0xffffff00);
+  if (0xf < local_49c) {
+    ppppuVar13 = (undefined4 ****)local_4b0[0];
+    if ((0xfff < local_49c + 1) &&
+       (ppppuVar13 = (undefined4 ****)local_4b0[0][-1],
+       0x1f < (uint)((int)local_4b0[0] + (-4 - (int)ppppuVar13)))) {
+                    /* WARNING: Subroutine does not return */
+      _invalid_parameter_noinfo_noreturn();
+    }
+    FUN_00449eed(ppppuVar13);
+  }
+  FUN_00424018();
+  return;
+}
+

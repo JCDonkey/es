@@ -1,0 +1,136 @@
+
+void __thiscall CResultsArray_SetSize(void *this,int param_1)
+
+{
+  int iVar1;
+  code *pcVar2;
+  void *pvVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int local_8;
+  
+  iVar5 = param_1;
+  if (param_1 < 0) {
+LAB_0040f821:
+    AfxThrowInvalidArgException();
+    pcVar2 = (code *)swi(3);
+    (*pcVar2)();
+    return;
+  }
+  pvVar3 = *(void **)((int)this + 4);
+  if (param_1 == 0) {
+    if (pvVar3 != (void *)0x0) {
+      param_1 = 0;
+      if (0 < *(int *)((int)this + 8)) {
+        iVar5 = 0;
+        do {
+          iVar4 = *(int *)((int)this + 4);
+          ATL::CStringT<>::~CStringT<>((CStringT<> *)(iVar4 + 0x34 + iVar5));
+          ATL::CStringT<>::~CStringT<>((CStringT<> *)(iVar4 + 0x30 + iVar5));
+          iVar5 = iVar5 + 0x48;
+          param_1 = param_1 + 1;
+        } while (param_1 < *(int *)((int)this + 8));
+        pvVar3 = *(void **)((int)this + 4);
+      }
+      operator_delete[](pvVar3);
+      *(undefined4 *)((int)this + 4) = 0;
+    }
+    *(undefined4 *)((int)this + 0xc) = 0;
+    *(undefined4 *)((int)this + 8) = 0;
+    return;
+  }
+  if (pvVar3 == (void *)0x0) {
+    iVar4 = *(int *)((int)this + 0x10);
+    if (*(int *)((int)this + 0x10) < param_1) {
+      iVar4 = param_1;
+    }
+    pvVar3 = operator_new[](iVar4 * 0x48);
+    *(void **)((int)this + 4) = pvVar3;
+    memset(pvVar3,0,iVar4 * 0x48);
+    if (0 < param_1) {
+      local_8 = param_1;
+      iVar6 = 0;
+      do {
+        iVar1 = *(int *)((int)this + 4);
+        ATL::CStringT<>::CStringT<>((CStringT<> *)(iVar1 + 0x30 + iVar6));
+        ATL::CStringT<>::CStringT<>((CStringT<> *)(iVar1 + 0x34 + iVar6));
+        iVar6 = iVar6 + 0x48;
+        local_8 = local_8 + -1;
+      } while (local_8 != 0);
+    }
+    *(int *)((int)this + 0xc) = iVar4;
+  }
+  else {
+    iVar4 = *(int *)((int)this + 0xc);
+    if (iVar4 < param_1) {
+      iVar5 = *(int *)((int)this + 0x10);
+      if (iVar5 == 0) {
+        iVar5 = (int)(*(int *)((int)this + 8) + (*(int *)((int)this + 8) >> 0x1f & 7U)) >> 3;
+        if (iVar5 < 4) {
+          iVar5 = 4;
+        }
+        else if (0x400 < iVar5) {
+          iVar5 = 0x400;
+        }
+      }
+      iVar6 = param_1;
+      if (param_1 < iVar5 + iVar4) {
+        iVar6 = iVar5 + iVar4;
+      }
+      if (iVar4 <= iVar6) {
+        pvVar3 = operator_new[](iVar6 * 0x48);
+        FUN_00405ce0(pvVar3,iVar6 * 0x48,*(void **)((int)this + 4),*(int *)((int)this + 8) * 0x48);
+        memset((void *)((int)pvVar3 + *(int *)((int)this + 8) * 0x48),0,
+               (param_1 - *(int *)((int)this + 8)) * 0x48);
+        local_8 = 0;
+        if (param_1 != *(int *)((int)this + 8) && -1 < param_1 - *(int *)((int)this + 8)) {
+          do {
+            iVar5 = *(int *)((int)this + 8) + local_8;
+            ATL::CStringT<>::CStringT<>((CStringT<> *)((int)pvVar3 + iVar5 * 0x48 + 0x30));
+            ATL::CStringT<>::CStringT<>((CStringT<> *)((int)pvVar3 + iVar5 * 0x48 + 0x34));
+            local_8 = local_8 + 1;
+          } while (local_8 < param_1 - *(int *)((int)this + 8));
+        }
+        operator_delete[](*(void **)((int)this + 4));
+        *(void **)((int)this + 4) = pvVar3;
+        *(int *)((int)this + 8) = param_1;
+        *(int *)((int)this + 0xc) = iVar6;
+        return;
+      }
+      goto LAB_0040f821;
+    }
+    iVar4 = *(int *)((int)this + 8);
+    if (iVar4 < param_1) {
+      memset((void *)((int)pvVar3 + iVar4 * 0x48),0,(param_1 - iVar4) * 0x48);
+      iVar4 = param_1 - *(int *)((int)this + 8);
+      param_1 = 0;
+      if (iVar5 != *(int *)((int)this + 8) && -1 < iVar4) {
+        do {
+          iVar4 = *(int *)((int)this + 4) + (*(int *)((int)this + 8) + param_1) * 0x48;
+          ATL::CStringT<>::CStringT<>((CStringT<> *)(iVar4 + 0x30));
+          ATL::CStringT<>::CStringT<>((CStringT<> *)(iVar4 + 0x34));
+          param_1 = param_1 + 1;
+        } while (param_1 < iVar5 - *(int *)((int)this + 8));
+        *(int *)((int)this + 8) = iVar5;
+        return;
+      }
+    }
+    else if ((param_1 < iVar4) &&
+            (iVar6 = iVar4 - param_1, param_1 = 0, iVar4 != iVar5 && -1 < iVar6)) {
+      iVar4 = iVar5 * 0x48;
+      do {
+        iVar6 = *(int *)((int)this + 4) + iVar4;
+        ATL::CStringT<>::~CStringT<>((CStringT<> *)(iVar6 + 0x34));
+        ATL::CStringT<>::~CStringT<>((CStringT<> *)(iVar6 + 0x30));
+        param_1 = param_1 + 1;
+        iVar4 = iVar4 + 0x48;
+      } while (param_1 < *(int *)((int)this + 8) - iVar5);
+      *(int *)((int)this + 8) = iVar5;
+      return;
+    }
+  }
+  *(int *)((int)this + 8) = iVar5;
+  return;
+}
+

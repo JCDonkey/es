@@ -1,0 +1,113 @@
+
+void __thiscall PostProcess_SetResultDisplayRanges(void *this,int param_1)
+
+{
+  code *pcVar1;
+  
+  if (param_1 == 0xa1) {
+    if ((0xa1 < *(int *)((int)this + 0x78c)) &&
+       (*(undefined4 *)(*(int *)((int)this + 0x788) + 0x2d60) = 0x41700000,
+       0xa1 < *(int *)((int)this + 0x78c))) {
+      *(undefined4 *)(*(int *)((int)this + 0x788) + 0x2d64) = 0x42200000;
+      return;
+    }
+  }
+  else if (param_1 == 0xa3) {
+    if ((0xa3 < *(int *)((int)this + 0x78c)) &&
+       (*(undefined4 *)(*(int *)((int)this + 0x788) + 0x2df0) = 0x41200000,
+       0xa3 < *(int *)((int)this + 0x78c))) {
+      *(undefined4 *)(*(int *)((int)this + 0x788) + 0x2df4) = 0x41c80000;
+      return;
+    }
+  }
+  else if (((param_1 == 0xb4) || (param_1 == 0xe4)) || (param_1 == 0xb6)) {
+    if (((-1 < param_1) && (param_1 < *(int *)((int)this + 0x78c))) &&
+       (*(undefined4 *)(*(int *)((int)this + 0x788) + 0x18 + param_1 * 0x48) = 0x41a00000,
+       param_1 < *(int *)((int)this + 0x78c))) {
+      *(undefined4 *)(*(int *)((int)this + 0x788) + 0x1c + param_1 * 0x48) = 0x42200000;
+      return;
+    }
+  }
+  else {
+    if (((param_1 == 0xb3) || (param_1 == 0xe5)) || (param_1 == 0xb5)) {
+      if ((param_1 < 0) || (*(int *)((int)this + 0x78c) <= param_1)) goto LAB_004183ab;
+      *(undefined4 *)(*(int *)((int)this + 0x788) + 0x18 + param_1 * 0x48) = 0x41a00000;
+    }
+    else {
+      if (((param_1 != 0xb7) && (param_1 != 0xe6)) && (param_1 != 0xb8)) {
+        if (param_1 == 0xc4) {
+          if ((0xc4 < *(int *)((int)this + 0x78c)) &&
+             (*(undefined4 *)(*(int *)((int)this + 0x788) + 0x3738) = 0x42480000,
+             0xc4 < *(int *)((int)this + 0x78c))) {
+            *(undefined4 *)(*(int *)((int)this + 0x788) + 0x373c) = 0x42c80000;
+            return;
+          }
+        }
+        else if (param_1 == 0xc5) {
+          if ((0xc5 < *(int *)((int)this + 0x78c)) &&
+             (*(undefined4 *)(*(int *)((int)this + 0x788) + 0x3780) = 0x42200000,
+             0xc5 < *(int *)((int)this + 0x78c))) {
+            *(undefined4 *)(*(int *)((int)this + 0x788) + 0x3784) = 0x42c80000;
+            return;
+          }
+        }
+        else if (param_1 == 0xc6) {
+          if ((0xc6 < *(int *)((int)this + 0x78c)) &&
+             (*(undefined4 *)(*(int *)((int)this + 0x788) + 0x37c8) = 0x42480000,
+             0xc6 < *(int *)((int)this + 0x78c))) {
+            *(undefined4 *)(*(int *)((int)this + 0x788) + 0x37cc) = 0x42c80000;
+            return;
+          }
+        }
+        else if (param_1 == 199) {
+          if ((199 < *(int *)((int)this + 0x78c)) &&
+             (*(undefined4 *)(*(int *)((int)this + 0x788) + 0x3810) = 0x41a00000,
+             199 < *(int *)((int)this + 0x78c))) {
+            *(undefined4 *)(*(int *)((int)this + 0x788) + 0x3814) = 0x42480000;
+            return;
+          }
+        }
+        else if (param_1 == 0xa6) {
+          if ((0xa6 < *(int *)((int)this + 0x78c)) &&
+             (*(undefined4 *)(*(int *)((int)this + 0x788) + 0x2ec8) = 0x41200000,
+             0xa6 < *(int *)((int)this + 0x78c))) {
+            *(undefined4 *)(*(int *)((int)this + 0x788) + 0x2ecc) = 0x42480000;
+            return;
+          }
+        }
+        else if (param_1 == 0xcc) {
+          if ((0xcc < *(int *)((int)this + 0x78c)) &&
+             (*(undefined4 *)(*(int *)((int)this + 0x788) + 0x3978) = 0x42820000,
+             0xcc < *(int *)((int)this + 0x78c))) {
+            *(undefined4 *)(*(int *)((int)this + 0x788) + 0x397c) = 0x42c80000;
+            return;
+          }
+        }
+        else {
+          if (param_1 != 0xcd) {
+            return;
+          }
+          if ((0xcd < *(int *)((int)this + 0x78c)) &&
+             (*(undefined4 *)(*(int *)((int)this + 0x788) + 0x39c0) = 0x42820000,
+             0xcd < *(int *)((int)this + 0x78c))) {
+            *(undefined4 *)(*(int *)((int)this + 0x788) + 0x39c4) = 0x42c80000;
+            return;
+          }
+        }
+        goto LAB_004183ab;
+      }
+      if ((param_1 < 0) || (*(int *)((int)this + 0x78c) <= param_1)) goto LAB_004183ab;
+      *(undefined4 *)(*(int *)((int)this + 0x788) + 0x18 + param_1 * 0x48) = 0x41200000;
+    }
+    if (param_1 < *(int *)((int)this + 0x78c)) {
+      *(undefined4 *)(*(int *)((int)this + 0x788) + 0x1c + param_1 * 0x48) = 0x42480000;
+      return;
+    }
+  }
+LAB_004183ab:
+  AfxThrowInvalidArgException();
+  pcVar1 = (code *)swi(3);
+  (*pcVar1)();
+  return;
+}
+

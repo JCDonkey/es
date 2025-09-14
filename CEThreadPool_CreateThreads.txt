@@ -1,0 +1,126 @@
+
+undefined4 __thiscall CEThreadPool_CreateThreads(void *this,uint param_1)
+
+{
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  void *pvVar4;
+  void *pvVar5;
+  undefined1 *puVar6;
+  uintptr_t uVar7;
+  undefined4 extraout_EAX;
+  undefined4 uVar8;
+  undefined4 *puVar9;
+  undefined4 *puVar10;
+  undefined4 local_4c;
+  HANDLE pvStack_48;
+  uintptr_t uStack_44;
+  HANDLE pvStack_40;
+  uint local_3c;
+  undefined4 *local_38;
+  undefined4 *local_34;
+  undefined4 *local_30;
+  LPCRITICAL_SECTION local_2c;
+  void *local_28;
+  uint local_24;
+  undefined1 *puStack_20;
+  void *local_1c;
+  undefined1 *puStack_18;
+  undefined4 local_14;
+  
+  puStack_20 = &stack0xfffffffc;
+  puStack_18 = &LAB_0044dfa8;
+  local_1c = ExceptionList;
+  ExceptionList = &local_1c;
+  local_24 = 0;
+  local_38 = (undefined4 *)0x0;
+  local_34 = (undefined4 *)0x0;
+  local_30 = (undefined4 *)0x0;
+  local_14 = 0;
+  local_2c = (LPCRITICAL_SECTION)0x0;
+  local_28 = this;
+  puVar6 = &stack0xfffffffc;
+  if (param_1 != 0) {
+    do {
+      puVar10 = local_34;
+      uVar7 = _beginthreadex((void *)0x0,0,CEThreadPool_WorkerThreadProc,local_28,4,&local_24);
+      puVar6 = puStack_20;
+      if ((uVar7 == 0xffffffff) || (uVar7 == 0)) break;
+      FUN_00424810(L"CEThreadPool:Create thread %d and suspend it\n");
+      local_4c = CONCAT31(local_4c._1_3_,1);
+      pvStack_48 = CreateEventW((LPSECURITY_ATTRIBUTES)0x0,1,0,(LPCWSTR)0x0);
+      pvStack_40 = CreateEventW((LPSECURITY_ATTRIBUTES)0x0,1,0,(LPCWSTR)0x0);
+      local_3c = local_24;
+      uStack_44 = uVar7;
+      if (local_30 == puVar10) {
+        FUN_00425820(&local_38,puVar10,&local_4c);
+      }
+      else {
+        *puVar10 = local_4c;
+        puVar10[1] = pvStack_48;
+        puVar10[2] = uVar7;
+        puVar10[3] = pvStack_40;
+        puVar10[4] = local_24;
+        local_34 = puVar10 + 5;
+      }
+      local_2c = (LPCRITICAL_SECTION)((int)local_2c + 1);
+      puVar6 = puStack_20;
+    } while (local_2c < param_1);
+  }
+  puStack_20 = puVar6;
+  pvVar4 = local_28;
+  local_2c = (LPCRITICAL_SECTION)((int)local_28 + 0x2c);
+  EnterCriticalSection(local_2c);
+  pvVar5 = local_28;
+  puVar10 = local_38;
+  if ((*(int *)((int)pvVar4 + 100) == 0) || (*(int *)((int)pvVar4 + 100) == 1)) {
+    puVar9 = local_38;
+    if (local_38 != local_34) {
+      do {
+        puVar10 = *(undefined4 **)((int)pvVar5 + 0x50);
+        if (*(undefined4 **)((int)pvVar5 + 0x54) == puVar10) {
+          FUN_00425820((void *)((int)pvVar5 + 0x4c),puVar10,puVar9);
+        }
+        else {
+          uVar8 = puVar9[1];
+          uVar2 = puVar9[2];
+          uVar3 = puVar9[3];
+          *puVar10 = *puVar9;
+          puVar10[1] = uVar8;
+          puVar10[2] = uVar2;
+          puVar10[3] = uVar3;
+          puVar10[4] = puVar9[4];
+          *(int *)((int)pvVar5 + 0x50) = *(int *)((int)pvVar5 + 0x50) + 0x14;
+        }
+        ResumeThread((HANDLE)puVar9[2]);
+        FUN_00424810(L"CEThreadPool:Resume thread %d\n");
+        puVar9 = puVar9 + 5;
+        puVar10 = local_38;
+      } while (puVar9 != local_34);
+    }
+  }
+  else if ((*(int *)((int)pvVar4 + 100) == 2) && (local_38 != local_34)) {
+    puVar9 = local_38 + 4;
+    do {
+      TerminateThread((HANDLE)puVar9[-2],1);
+      FUN_00424810(L"CEThreadPool:Thread Pool is destroyed.I will terminate thread %d\n");
+      puVar1 = puVar9 + 1;
+      puVar9 = puVar9 + 5;
+    } while (puVar1 != local_34);
+  }
+  LeaveCriticalSection(local_2c);
+  uVar8 = extraout_EAX;
+  if (puVar10 != (undefined4 *)0x0) {
+    puVar9 = puVar10;
+    if ((0xfff < (uint)((((int)local_30 - (int)puVar10) / 0x14) * 0x14)) &&
+       (puVar9 = (undefined4 *)puVar10[-1], 0x1f < (uint)((int)puVar10 + (-4 - (int)puVar9)))) {
+                    /* WARNING: Subroutine does not return */
+      _invalid_parameter_noinfo_noreturn();
+    }
+    uVar8 = FUN_00449eed(puVar9);
+  }
+  ExceptionList = local_1c;
+  return CONCAT31((int3)((uint)uVar8 >> 8),1);
+}
+

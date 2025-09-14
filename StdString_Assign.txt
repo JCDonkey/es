@@ -1,0 +1,65 @@
+
+undefined4 * __thiscall StdString_Assign(void *this,undefined4 *param_1)
+
+{
+  uint uVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  uint uVar6;
+  void *pvVar7;
+  void *_Dst;
+  uint uVar8;
+  
+  *(undefined4 *)((int)this + 0x10) = 0;
+  *(undefined4 *)((int)this + 0x14) = 0;
+  uVar2 = param_1[4];
+  if (0xf < (uint)param_1[5]) {
+    param_1 = (undefined4 *)*param_1;
+  }
+  if (uVar2 < 0x10) {
+    uVar3 = param_1[1];
+    uVar4 = param_1[2];
+    uVar5 = param_1[3];
+    *(undefined4 *)this = *param_1;
+    *(undefined4 *)((int)this + 4) = uVar3;
+    *(undefined4 *)((int)this + 8) = uVar4;
+    *(undefined4 *)((int)this + 0xc) = uVar5;
+    *(uint *)((int)this + 0x10) = uVar2;
+    *(undefined4 *)((int)this + 0x14) = 0xf;
+    return (undefined4 *)this;
+  }
+  uVar8 = uVar2 | 0xf;
+  if (0x7fffffff < uVar8) {
+    uVar8 = 0x7fffffff;
+  }
+  uVar1 = uVar8 + 1;
+  if (uVar1 < 0x1000) {
+    if (uVar1 == 0) {
+      _Dst = (void *)0x0;
+    }
+    else {
+      _Dst = operator_new(uVar1);
+    }
+  }
+  else {
+    uVar6 = uVar8 + 0x24;
+    if (uVar6 <= uVar1) {
+      uVar6 = 0xffffffff;
+    }
+    pvVar7 = operator_new(uVar6);
+    if (pvVar7 == (void *)0x0) {
+                    /* WARNING: Subroutine does not return */
+      _invalid_parameter_noinfo_noreturn();
+    }
+    _Dst = (void *)((int)pvVar7 + 0x23U & 0xffffffe0);
+    *(void **)((int)_Dst - 4) = pvVar7;
+  }
+  *(void **)this = _Dst;
+  memcpy(_Dst,param_1,uVar2 + 1);
+  *(uint *)((int)this + 0x10) = uVar2;
+  *(uint *)((int)this + 0x14) = uVar8;
+  return (undefined4 *)this;
+}
+

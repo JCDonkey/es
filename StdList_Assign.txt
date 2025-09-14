@@ -1,0 +1,66 @@
+
+void __thiscall StdList_Assign(void *this,undefined4 *param_1,undefined4 *param_2)
+
+{
+  int iVar1;
+  undefined4 *puVar2;
+  int *piVar3;
+  int *piVar4;
+  undefined4 uVar5;
+  int extraout_EAX;
+  int iVar6;
+  undefined4 extraout_EDX;
+  int *piVar7;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  puStack_c = &LAB_0044dc40;
+  local_10 = ExceptionList;
+  ExceptionList = &local_10;
+                    /* WARNING: Load size is inaccurate */
+  piVar7 = (int *)**this;
+  local_8 = 0;
+  for (; param_1 != param_2; param_1 = (undefined4 *)*param_1) {
+                    /* WARNING: Load size is inaccurate */
+    if (piVar7 == *this) goto LAB_00422fc1;
+    FUN_004230b0((int)piVar7,(undefined8 *)(param_1 + 2));
+    piVar7 = (int *)*piVar7;
+  }
+LAB_0042300d:
+                    /* WARNING: Load size is inaccurate */
+  piVar3 = *this;
+  if (piVar7 == (int *)*piVar3) {
+    FUN_0040f3e0((int *)this);
+    ExceptionList = local_10;
+    return;
+  }
+  while (piVar7 != piVar3) {
+    piVar4 = (int *)*piVar7;
+    *(int **)piVar7[1] = piVar4;
+    *(int *)(*piVar7 + 4) = piVar7[1];
+    *(int *)((int)this + 4) = *(int *)((int)this + 4) + -1;
+    FUN_00449eed(piVar7);
+    piVar7 = piVar4;
+  }
+  ExceptionList = local_10;
+  return;
+LAB_00422fc1:
+  for (; param_1 != param_2; param_1 = (undefined4 *)*param_1) {
+                    /* WARNING: Load size is inaccurate */
+    iVar1 = *this;
+    puVar2 = *(undefined4 **)(iVar1 + 4);
+    uVar5 = FUN_00422b50(iVar1,(int)puVar2,(undefined8 *)(param_1 + 2));
+    iVar6 = *(int *)((int)this + 4);
+    if (iVar6 == 0xffffffe) {
+      std::_Xlength_error("list<T> too long");
+      iVar6 = extraout_EAX;
+      uVar5 = extraout_EDX;
+    }
+    *(int *)((int)this + 4) = iVar6 + 1;
+    *(undefined4 *)(iVar1 + 4) = uVar5;
+    *puVar2 = uVar5;
+  }
+  goto LAB_0042300d;
+}
+

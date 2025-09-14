@@ -1,0 +1,53 @@
+
+void __fastcall ConnectToDatabase(char *param_1)
+
+{
+  char *pcVar1;
+  int iVar2;
+  uint uStack_74;
+  SQLString local_60 [24];
+  SQLString local_48 [24];
+  SQLString local_30 [24];
+  uint local_18;
+  undefined1 *local_14;
+  void *local_10;
+  undefined1 *puStack_c;
+  int local_8;
+  
+  puStack_c = &LAB_0044e52b;
+  local_10 = ExceptionList;
+  uStack_74 = (uint)QWORD_0046c2d0 ^ (uint)&stack0xfffffffc;
+  local_14 = (undefined1 *)&uStack_74;
+  ExceptionList = &local_10;
+  pcVar1 = param_1 + 0x18;
+  local_8 = 0;
+  if (0xf < *(uint *)(param_1 + 0x2c)) {
+    pcVar1 = *(char **)pcVar1;
+  }
+  local_18 = uStack_74;
+  sql::SQLString::SQLString(local_60,pcVar1);
+  local_8._0_1_ = 1;
+  pcVar1 = param_1;
+  if (0xf < *(uint *)(param_1 + 0x14)) {
+    pcVar1 = *(char **)param_1;
+  }
+  sql::SQLString::SQLString(local_48,pcVar1);
+  pcVar1 = param_1 + 0x30;
+  local_8._0_1_ = 2;
+  if (0xf < *(uint *)(param_1 + 0x44)) {
+    pcVar1 = *(char **)pcVar1;
+  }
+  sql::SQLString::SQLString(local_30,pcVar1);
+  local_8._0_1_ = 3;
+  iVar2 = (**(code **)(**(int **)(param_1 + 0x48) + 8))(local_30,local_48,local_60);
+  sql::SQLString::~SQLString(local_30);
+  sql::SQLString::~SQLString(local_48);
+  local_8 = (uint)local_8._1_3_ << 8;
+  sql::SQLString::~SQLString(local_60);
+  if (iVar2 == 0) {
+    (**(code **)(iRam00000000 + 0x48))();
+  }
+  PostConnection_Stub();
+  return;
+}
+

@@ -1,0 +1,151 @@
+
+/* 这个函数在主对话框窗口被创建后执行，负责初始化窗口内的所有核心功能，如视频捕捉
+   、计算引擎 、线程池 和工作线程 。这是MFC对话框OnInitDialog
+   方法的典型工作流程。 */
+
+void __fastcall Z_CEmotionServiceDlg_OnInitDialog(CWnd *param_1)
+
+{
+  CAMCapWnd *this;
+  void *this_00;
+  int iVar1;
+  CTKNV *pCVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  undefined4 uVar6;
+  uint uVar7;
+  uint uVar8;
+  uint uVar9;
+  int iVar10;
+  tagRECT local_24;
+  uint local_14;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  local_8 = 0xffffffff;
+  puStack_c = &LAB_0044cf4e;
+  local_10 = ExceptionList;
+  local_14 = (uint)QWORD_0046c2d0 ^ (uint)&stack0xfffffffc;
+  ExceptionList = &local_10;
+  param_1[0x744] = (CWnd)0x0;
+  param_1[0x748] = (CWnd)0x0;
+  *(undefined4 *)(param_1 + 0x728) = 1;
+  *(undefined4 *)(param_1 + 0x750) = 0;
+  *(undefined4 *)(param_1 + 0x754) = 0;
+  *(undefined4 *)(param_1 + 0x758) = 0;
+  *(undefined4 *)(param_1 + 0x760) = 0;
+  *(undefined4 *)(param_1 + 0x75c) = 0;
+  *(undefined4 *)(param_1 + 0x74c) = 1;
+  *(undefined8 *)(param_1 + 0x738) = 0;
+  *(undefined4 *)(param_1 + 0x740) = 0;
+  *(undefined4 *)(param_1 + 0x734) = 0;
+  *(undefined4 *)(param_1 + 0x730) = 0x40;
+  *(undefined4 *)(param_1 + 0x72c) = 0x40;
+  iVar1 = _wtoi(DAT_00474458);
+  *(int *)(param_1 + 0x764) = iVar1;
+  InitializeResultsList((int)param_1);
+  this = (CAMCapWnd *)(param_1 + 0x66c);
+  CAMCapWnd::SetInplaceVideo(this,2);
+  CAMCapWnd::SetAutoLoad(this,false);
+  CAMCapWnd::SetRegistryKey(this,L"SOFTWARE\\TKNV\\EmotionService\\Emotion\\");
+  CAMCapWnd::SetRegistryKeyGroup(this,L"Video0");
+  CAMCapWnd::SetCallbackData(this,param_1);
+  CAMCapWnd::SetCallbackVideo(this,OnNewVideoFrame_SubmitToEngine);
+  CAMCapWnd::SetCallbackAudio(this,OnNewAudioData_SubmitToEngine);
+  local_24.left = 0x149;
+  local_24.top = 0x5a;
+  local_24.right = 0x289;
+  local_24.bottom = 0x14a;
+  iVar1 = CAMCapWnd::Create(this,(wchar_t *)0x0,L"Video",0x40000000,&local_24,param_1,0,
+                            (CCreateContext *)0x0);
+  if (iVar1 != 0) {
+    CAMCapWnd::ShowWindow(this,0);
+    CAMCapWnd::SetCaptureFile(this,(wchar_t *)0x0);
+  }
+  pCVar2 = (CTKNV *)operator_new(4);
+  local_8 = 0;
+  if (pCVar2 == (CTKNV *)0x0) {
+    pCVar2 = (CTKNV *)0x0;
+  }
+  else {
+    pCVar2 = (CTKNV *)CTKNV::CTKNV(pCVar2,-1);
+  }
+  local_8 = 0xffffffff;
+  *(CTKNV **)(param_1 + 0x724) = pCVar2;
+  CTKNV::SetRegKey(pCVar2,L"SOFTWARE\\TKNV\\EmotionService\\Emotion\\Engine");
+  CTKNV::SetCallbackOnNewVar(*(CTKNV **)(param_1 + 0x724),OnNewEngineVariable_Callback,param_1);
+  CTKNV::SetCallbackOnVideoImage(*(CTKNV **)(param_1 + 0x724),OnEngineResultReady_UpdateUI,param_1);
+  CTKNV::Start(*(CTKNV **)(param_1 + 0x724));
+  LoadEngineConfigFromINI((int)param_1);
+  iVar1 = CTKNV::GetI1(*(CTKNV **)(param_1 + 0x724),5);
+  iVar3 = CTKNV::GetI1(*(CTKNV **)(param_1 + 0x724),6);
+  iVar4 = CTKNV::GetI1(*(CTKNV **)(param_1 + 0x724),7);
+  iVar10 = 0x8e;
+  do {
+    CTKNV::PutAVG(*(CTKNV **)(param_1 + 0x724),iVar10,iVar3);
+    CTKNV::PutStatCalc(*(CTKNV **)(param_1 + 0x724),iVar10,true);
+    iVar10 = iVar10 + 1;
+  } while (iVar10 < 0xeb);
+  CTKNV::PutAVG(*(CTKNV **)(param_1 + 0x724),0x91,iVar1);
+  CTKNV::PutAVG(*(CTKNV **)(param_1 + 0x724),0x94,iVar1);
+  CTKNV::PutAVG(*(CTKNV **)(param_1 + 0x724),0x90,iVar3);
+  CTKNV::PutAVG(*(CTKNV **)(param_1 + 0x724),0x93,iVar3);
+  CTKNV::PutAVG(*(CTKNV **)(param_1 + 0x724),0x8f,iVar4);
+  CTKNV::PutAVG(*(CTKNV **)(param_1 + 0x724),0x92,iVar4);
+  CTKNV::PutI1(*(CTKNV **)(param_1 + 0x724),0x66,1);
+  CTKNV::PutI1(*(CTKNV **)(param_1 + 0x724),0x67,0);
+  CTKNV::PutAVG(*(CTKNV **)(param_1 + 0x724),199,0);
+  CTKNV::PutAVG(*(CTKNV **)(param_1 + 0x724),0x5f,0);
+  puVar5 = (undefined4 *)operator_new(0x68);
+  local_8 = 1;
+  if (puVar5 == (undefined4 *)0x0) {
+    puVar5 = (undefined4 *)0x0;
+  }
+  else {
+    *puVar5 = CEThreadPool::vftable;
+    puVar5[0x11] = 0;
+    puVar5[0x12] = 0;
+    uVar6 = InternalList_Constructor(0,0);
+    puVar5[0x11] = uVar6;
+    puVar5[0x13] = 0;
+    puVar5[0x14] = 0;
+    puVar5[0x15] = 0;
+    puVar5[0x16] = 0;
+    puVar5[0x17] = 0;
+    puVar5[0x18] = 0;
+    InitializeCriticalSection((LPCRITICAL_SECTION)(puVar5 + 5));
+    InitializeCriticalSection((LPCRITICAL_SECTION)(puVar5 + 0xb));
+  }
+  local_8 = 0xffffffff;
+  *(undefined4 **)(param_1 + 0x7d4) = puVar5;
+  uVar7 = _wtoi(DAT_0047445c);
+  uVar8 = _wtoi(DAT_00474460);
+  iVar1 = _wtoi(DAT_00474464);
+  uVar9 = _wtoi(DAT_00474468);
+  this_00 = *(void **)(param_1 + 0x7d4);
+  if (*(int *)((int)this_00 + 100) != 1) {
+    if ((uVar8 <= uVar7) && (uVar9 < uVar7)) {
+      *(uint *)((int)this_00 + 8) = uVar8;
+      *(uint *)((int)this_00 + 0x10) = uVar9;
+      *(uint *)((int)this_00 + 4) = uVar7;
+      *(int *)((int)this_00 + 0xc) = iVar1;
+      *(undefined4 *)((int)this_00 + 100) = 0;
+      uVar7 = CEThreadPool_CreateThreads(this_00,*(uint *)((int)this_00 + 8));
+      uVar7 = uVar7 & 0xff;
+      FUN_00424810(L"CEThreadPool:Create %d Threads\n");
+      *(undefined4 *)((int)this_00 + 100) = 1;
+      goto LAB_00412cca;
+    }
+    FUN_00424810(L"CEThreadPool:Param Error %d %d %d %d\n");
+  }
+  uVar7 = 0;
+LAB_00412cca:
+  *(uint *)(param_1 + 0x7d8) = uVar7;
+  CreateThread((LPSECURITY_ATTRIBUTES)0x0,0,MainWorkerThread_TaskLoop,param_1,0,(LPDWORD)0x0);
+  ExceptionList = local_10;
+  __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
+  return;
+}
+

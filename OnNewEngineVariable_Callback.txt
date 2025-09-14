@@ -1,0 +1,8 @@
+
+void __cdecl OnNewEngineVariable_Callback(void *param_1,int param_2)
+
+{
+  OnEngineVariableChanged_SyncData(param_1,param_2);
+  return;
+}
+

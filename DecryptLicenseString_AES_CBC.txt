@@ -1,0 +1,193 @@
+
+void DecryptLicenseString_AES_CBC(uint *param_1,undefined4 *param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  uint uVar8;
+  uint *_Dst;
+  uint *_Dst_00;
+  uint *puVar9;
+  uint *puVar10;
+  undefined4 ****ppppuVar11;
+  uint uVar12;
+  uint *puVar13;
+  uint *puVar14;
+  int iVar15;
+  uint *local_4e8;
+  uint local_4e0;
+  undefined **local_4d0;
+  char local_4cc;
+  undefined4 local_108;
+  uint local_104;
+  undefined4 local_100;
+  undefined1 auStack_dd [137];
+  uint local_54;
+  uint uStack_50;
+  uint uStack_4c;
+  uint uStack_48;
+  undefined4 local_44;
+  undefined4 uStack_40;
+  undefined4 ***local_3c [4];
+  uint local_2c;
+  uint local_28;
+  uint local_24;
+  undefined1 *puStack_20;
+  void *local_1c;
+  undefined1 *puStack_18;
+  undefined4 local_14;
+  
+  puStack_20 = &stack0xfffffffc;
+  local_14 = 0xffffffff;
+  puStack_18 = &LAB_0044b923;
+  local_1c = ExceptionList;
+  local_24 = (uint)QWORD_0046c2d0 ^ (uint)&stack0xfffffff0;
+  ExceptionList = &local_1c;
+  Base64_Decode((undefined1 *)local_3c,param_2);
+  local_14 = 0;
+  if (local_2c == 0) {
+    param_1[4] = 0;
+    param_1[5] = 0xf;
+    *(undefined1 *)param_1 = 0;
+    FUN_00402cd0(param_1,&DAT_004592dc,0);
+  }
+  else {
+    uVar12 = local_2c + 1;
+    _Dst = (uint *)operator_new[](uVar12);
+    ppppuVar11 = local_3c;
+    if (0xf < local_28) {
+      ppppuVar11 = (undefined4 ****)local_3c[0];
+    }
+    memcpy(_Dst,ppppuVar11,uVar12);
+    _Dst_00 = (uint *)operator_new[](uVar12);
+    ppppuVar11 = local_3c;
+    if (0xf < local_28) {
+      ppppuVar11 = (undefined4 ****)local_3c[0];
+    }
+    memcpy(_Dst_00,ppppuVar11,uVar12);
+    local_4d0 = AES::vftable;
+    local_4cc = '\0';
+    local_108 = 0;
+    local_104 = 0;
+    local_100 = 0;
+    local_14 = CONCAT31(local_14._1_3_,1);
+    AES_KeyExpansion((int)&local_4d0);
+    if ((((local_4cc != '\0') && (local_2c != 0)) && (local_2c % local_104 == 0)) &&
+       (local_2c / local_104 != 0)) {
+      local_4e0 = 0;
+      puVar14 = _Dst_00;
+      local_4e8 = _Dst;
+      do {
+        AES_DecryptBlock(&local_4d0,local_4e8,(byte *)puVar14);
+        puVar13 = (uint *)(auStack_dd + 1);
+        if ((local_4cc != '\0') && (iVar15 = 0, 0 < (int)local_104)) {
+          puVar9 = puVar14;
+          if ((0x3f < local_104) &&
+             ((auStack_dd + local_104 < puVar14 ||
+              ((uint *)((int)puVar14 + (local_104 - 1)) < puVar13)))) {
+            uVar12 = local_104 & 0x8000003f;
+            if ((int)uVar12 < 0) {
+              uVar12 = (uVar12 - 1 | 0xffffffc0) + 1;
+            }
+            do {
+              iVar15 = iVar15 + 0x40;
+              uVar1 = puVar13[1];
+              uVar2 = puVar13[2];
+              uVar3 = puVar13[3];
+              uVar4 = puVar13[4];
+              uVar5 = puVar13[5];
+              uVar6 = puVar13[6];
+              uVar7 = puVar13[7];
+              *puVar9 = *puVar9 ^ *puVar13;
+              puVar9[1] = puVar9[1] ^ uVar1;
+              puVar9[2] = puVar9[2] ^ uVar2;
+              puVar9[3] = puVar9[3] ^ uVar3;
+              uVar1 = puVar13[8];
+              uVar2 = puVar13[9];
+              uVar3 = puVar13[10];
+              uVar8 = puVar13[0xb];
+              puVar9[4] = puVar9[4] ^ uVar4;
+              puVar9[5] = puVar9[5] ^ uVar5;
+              puVar9[6] = puVar9[6] ^ uVar6;
+              puVar9[7] = puVar9[7] ^ uVar7;
+              uVar4 = puVar13[0xc];
+              uVar5 = puVar13[0xd];
+              uVar6 = puVar13[0xe];
+              uVar7 = puVar13[0xf];
+              puVar13 = puVar13 + 0x10;
+              puVar9[8] = puVar9[8] ^ uVar1;
+              puVar9[9] = puVar9[9] ^ uVar2;
+              puVar9[10] = puVar9[10] ^ uVar3;
+              puVar9[0xb] = puVar9[0xb] ^ uVar8;
+              puVar9[0xc] = puVar9[0xc] ^ uVar4;
+              puVar9[0xd] = puVar9[0xd] ^ uVar5;
+              puVar9[0xe] = puVar9[0xe] ^ uVar6;
+              puVar9[0xf] = puVar9[0xf] ^ uVar7;
+              puVar9 = puVar9 + 0x10;
+            } while (iVar15 < (int)(local_104 - uVar12));
+          }
+          if (iVar15 < (int)local_104) {
+            iVar15 = local_104 - iVar15;
+            puVar10 = puVar9;
+            do {
+              *(byte *)puVar10 =
+                   (byte)*puVar10 ^ *(byte *)(((int)puVar13 - (int)puVar9) + (int)puVar10);
+              iVar15 = iVar15 + -1;
+              puVar10 = (uint *)((int)puVar10 + 1);
+            } while (iVar15 != 0);
+          }
+        }
+        memcpy(auStack_dd + 1,local_4e8,local_104);
+        local_4e8 = (uint *)((int)local_4e8 + local_104);
+        local_4e0 = local_4e0 + 1;
+        puVar14 = (uint *)((int)puVar14 + local_104);
+      } while (local_4e0 < local_2c / local_104);
+    }
+    iVar15 = (int)*(char *)((int)_Dst_00 + (local_2c - 1));
+    uVar12 = local_2c;
+    while (uVar12 = uVar12 - 1, local_2c - iVar15 <= uVar12) {
+      if (*(char *)(uVar12 + (int)_Dst_00) != iVar15) {
+        memset(_Dst_00,0,local_2c);
+        break;
+      }
+      *(char *)(uVar12 + (int)_Dst_00) = '\0';
+    }
+    local_44 = 0;
+    uStack_40 = 0xf;
+    local_54 = local_54 & 0xffffff00;
+    puVar14 = _Dst_00;
+    do {
+      uVar12 = *puVar14;
+      puVar14 = (uint *)((int)puVar14 + 1);
+    } while ((char)uVar12 != '\0');
+    FUN_00402cd0(&local_54,_Dst_00,(int)puVar14 - (int)((int)_Dst_00 + 1));
+    operator_delete[](_Dst);
+    operator_delete[](_Dst_00);
+    param_1[4] = 0;
+    param_1[5] = 0;
+    *param_1 = local_54;
+    param_1[1] = uStack_50;
+    param_1[2] = uStack_4c;
+    param_1[3] = uStack_48;
+    *(ulonglong *)(param_1 + 4) = CONCAT44(uStack_40,local_44);
+  }
+  if (0xf < local_28) {
+    ppppuVar11 = (undefined4 ****)local_3c[0];
+    if ((0xfff < local_28 + 1) &&
+       (ppppuVar11 = (undefined4 ****)local_3c[0][-1],
+       0x1f < (uint)((int)local_3c[0] + (-4 - (int)ppppuVar11)))) {
+                    /* WARNING: Subroutine does not return */
+      _invalid_parameter_noinfo_noreturn();
+    }
+    FUN_00449eed(ppppuVar11);
+  }
+  ExceptionList = local_1c;
+  __security_check_cookie(local_24 ^ (uint)&stack0xfffffff0);
+  return;
+}
+

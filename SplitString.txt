@@ -1,0 +1,58 @@
+
+undefined4 * SplitString(undefined4 *param_1,undefined4 param_2,int *param_3)
+
+{
+  CStringT<> *pCVar1;
+  int iVar2;
+  CStringT<> local_20 [4];
+  undefined4 local_1c;
+  undefined4 local_18;
+  CStringT<> local_14 [4];
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  puStack_c = &LAB_0044b896;
+  local_10 = ExceptionList;
+  ExceptionList = &local_10;
+  local_8 = 1;
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  local_1c = 1;
+  local_18 = 0;
+  ATL::CStringT<>::CStringT<>(local_14);
+  local_8._0_1_ = 3;
+  pCVar1 = (CStringT<> *)
+           ATL::CStringT<>::Tokenize((CStringT<> *)&param_2,(wchar_t *)local_20,param_3);
+  local_8._0_1_ = 4;
+  ATL::CStringT<>::operator=(local_14,pCVar1);
+  local_8 = CONCAT31(local_8._1_3_,3);
+  ATL::CStringT<>::~CStringT<>(local_20);
+  pCVar1 = ATL::CStringT<>::Trim(local_14);
+  iVar2 = ATL::CStringT<>::Compare(pCVar1,(wchar_t *)&PTR_0045966c);
+  while (iVar2 != 0) {
+    pCVar1 = (CStringT<> *)param_1[1];
+    if ((CStringT<> *)param_1[2] == pCVar1) {
+      FUN_00404b50(param_1,pCVar1,local_14);
+    }
+    else {
+      ATL::CStringT<>::CStringT<>(pCVar1,local_14);
+      param_1[1] = param_1[1] + 4;
+    }
+    pCVar1 = (CStringT<> *)
+             ATL::CStringT<>::Tokenize((CStringT<> *)&param_2,(wchar_t *)local_20,param_3);
+    local_8._0_1_ = 5;
+    ATL::CStringT<>::operator=(local_14,pCVar1);
+    local_8 = CONCAT31(local_8._1_3_,3);
+    ATL::CStringT<>::~CStringT<>(local_20);
+    pCVar1 = ATL::CStringT<>::Trim(local_14);
+    iVar2 = ATL::CStringT<>::Compare(pCVar1,(wchar_t *)&PTR_0045966c);
+  }
+  ATL::CStringT<>::~CStringT<>(local_14);
+  ATL::CStringT<>::~CStringT<>((CStringT<> *)&param_2);
+  ATL::CStringT<>::~CStringT<>((CStringT<> *)&param_3);
+  ExceptionList = local_10;
+  return param_1;
+}
+
